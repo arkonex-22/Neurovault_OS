@@ -1,37 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeuroVault_OS
 
-## Getting Started
+AI-native productivity OS for notes, study tasks, collections, and assistant workflows.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS 4
+- Zustand for client UI state
+- MongoDB Node.js driver for server persistence
+
+## Local Setup
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## MongoDB Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a MongoDB Atlas cluster and add the following values to `.env.local`:
 
-## Learn More
+```bash
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/neurovault_os?retryWrites=true&w=majority
+MONGODB_DB=neurovault_os
+AUTH_SECRET=replace-with-a-long-random-secret
+AUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=replace-with-a-long-random-secret
+NEXTAUTH_URL=http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+Generate a strong auth secret before production.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## AI Assistant Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The assistant can use Ollama locally for free, or xAI/Grok if you add paid API credits. If the configured provider is unavailable, the app falls back to a local workspace response so the UI still works.
 
-## Deploy on Vercel
+Free local Ollama setup:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+AI_PROVIDER=ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2:3b
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Neurovault_OS
+Then install/pull the model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Optional xAI/Grok setup:
+
+```bash
+XAI_API_KEY=xai-your-key
+XAI_MODEL=grok-4
+XAI_BASE_URL=https://api.x.ai/v1
+```
+
+The app currently includes auth and data routes:
+
+- `GET/POST /api/auth/[...nextauth]`
+- `POST /api/auth/signup`
+
+- `POST /api/assistant`
+- `GET /api/notes`
+- `POST /api/notes`
+- `PATCH /api/notes/:id`
+- `DELETE /api/notes/:id`
+- `GET /api/tasks`
+- `POST /api/tasks`
+- `PATCH /api/tasks/:id`
+- `DELETE /api/tasks/:id`
+
+Workspace routes are protected. Notes and tasks are scoped to the signed-in user id. If no session exists in API usage, routes fall back to `demo-user` for local development compatibility.
+
+## MongoDB Collections
+
+### `notes`
+
+```ts
+{
+  userId: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  content: string;
+  summary: string;
+  pinned: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+### `tasks`
+
+```ts
+{
+  userId: string;
+  title: string;
+  context: string;
+  due: string;
+  status: "todo" | "done";
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+Recommended indexes:
+
+```js
+db.users.createIndex({ email: 1 }, { unique: true });
+db.notes.createIndex({ userId: 1, updatedAt: -1 });
+db.notes.createIndex({ userId: 1, category: 1 });
+db.tasks.createIndex({ userId: 1, status: 1, updatedAt: -1 });
+```
+
+## Scripts
+
+```bash
+npm run lint
+npm run build
+```

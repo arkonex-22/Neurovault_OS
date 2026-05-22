@@ -1,0 +1,151 @@
+import "server-only";
+
+import type { Note } from "@/lib/notes";
+import type { Task } from "@/lib/tasks";
+
+type AssistantMessage = {
+  role: "system" | "user";
+  content: string;
+};
+
+type XaiChatResponse = {
+  choices?: Array<{
+    message?: {
+      content?: string;
+    };
+  }>;
+};
+
+type OllamaChatResponse = {
+  message?: {
+    content?: string;
+  };
+};
+
+const defaultXaiModel = "grok-4";
+const xaiBaseUrl = "https://api.x.ai/v1";
+const defaultOllamaModel = "llama3.2:3b";
+const ollamaBaseUrl = "http://localhost:11434";
+
+function formatWorkspace(notes: Note[], tasks: Task[]) {
+  const noteContext = notes
+    .slice(0, 12)
+    .map(
+      (note) =>
+        `Note: ${note.title}\nCategory: ${note.category}\nPinned: ${note.pinned ? "yes" : "no"}\nSummary: ${note.summary}\nContent: ${note.content}`,
+    )
+    .join("\n\n");
+  const taskContext = tasks
+    .slice(0, 12)
+    .map(
+      (task) =>
+        `Task: ${task.title}\nContext: ${task.context}\nDue: ${task.due}\nStatus: ${task.status}`,
+    )
+    .join("\n\n");
+
+  return [
+    noteContext ? `NOTES\n${noteContext}` : "NOTES\nNo notes yet.",
+    taskContext ? `TASKS\n${taskContext}` : "TASKS\nNo tasks yet.",
+  ].join("\n\n");
+}
+
+export async function generateAssistantResponse({
+  prompt,
+  notes,
+  tasks,
+}: {
+  prompt: string;
+  notes: Note[];
+  tasks: Task[];
+}) {
+  const provider = process.env.AI_PROVIDER ?? (process.env.XAI_API_KEY ? "xai" : "ollama");
+  const messages: AssistantMessage[] = [
+    {
+      role: "system",
+      content:
+        "You are NeuroVault AI, a premium study and productivity assistant. Use only the provided workspace notes and tasks unless the user asks for general reasoning. Be concise, practical, and action-oriented. When helpful, return numbered next steps.",
+    },
+    {
+      role: "user",
+      content: `Workspace context:\n${formatWorkspace(notes, tasks)}\n\nUser request:\n${prompt}`,
+    },
+  ];
+
+  if (provider === "ollama") {
+    return generateOllamaResponse(messages);
+  }
+
+  const apiKey = process.env.XAI_API_KEY;
+
+  if (!apiKey) {
+    return {
+      mode: "local" as const,
+      content: null,
+    };
+  }
+
+  const response = await fetch(`${process.env.XAI_BASE_URL ?? xaiBaseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: process.env.XAI_MODEL ?? defaultXaiModel,
+      messages,
+      temperature: 0.4,
+      max_tokens: 700,
+    }),
+  });
+
+  if (!response.ok) {
+    const details = await response.text().catch(() => "");
+    throw new Error(details || "AI provider request failed");
+  }
+
+  const data = (await response.json()) as XaiChatResponse;
+  const content = data.choices?.[0]?.message?.content?.trim();
+
+  if (!content) {
+    throw new Error("AI provider returned an empty response");
+  }
+
+  return {
+    mode: "ai" as const,
+    content,
+  };
+}
+
+async function generateOllamaResponse(messages: AssistantMessage[]) {
+  const response = await fetch(`${process.env.OLLAMA_BASE_URL ?? ollamaBaseUrl}/api/chat`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: process.env.OLLAMA_MODEL ?? defaultOllamaModel,
+      messages,
+      stream: false,
+      options: {
+        temperature: 0.4,
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    const details = await response.text().catch(() => "");
+    throw new Error(details || "Ollama request failed");
+  }
+
+  const data = (await response.json()) as OllamaChatResponse;
+  const content = data.message?.content?.trim();
+
+  if (!content) {
+    throw new Error("Ollama returned an empty response");
+  }
+
+  return {
+    mode: "ollama" as const,
+    content,
+  };
+}
