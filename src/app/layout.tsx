@@ -9,7 +9,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-[#120632] text-white">
+      <body className="bg-black text-white">
         <CommandProvider>
           {children}
         </CommandProvider>

@@ -372,7 +372,7 @@ export default function AssistantPage() {
     <div className="mx-auto w-full max-w-7xl space-y-10 pb-10">
       <section className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-8">
-          <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl sm:p-8">
+          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
             <div className="flex w-fit items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-medium text-violet-200">
               <Sparkles size={14} />
               Neurovault AI
@@ -392,7 +392,7 @@ export default function AssistantPage() {
                   key={suggestion}
                   onClick={() => void sendMessage(suggestion)}
                   disabled={loading}
-                  className="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#120632]/48 p-4 text-left text-sm text-white/70 transition-all duration-300 hover:border-violet-400/20 hover:bg-violet-400/10 hover:text-white sm:p-5"
+                  className="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/20 p-4 text-left text-sm text-white/70 transition-all duration-300 hover:border-violet-400/20 hover:bg-violet-400/10 hover:text-white sm:p-5"
                 >
                   <span>{suggestion}</span>
                   <Wand2 size={16} className="shrink-0 text-violet-300" />
@@ -402,19 +402,19 @@ export default function AssistantPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-5 backdrop-blur-xl">
-              <NotebookPen size={18} className="text-[#AF77D5]" />
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
+              <NotebookPen size={18} className="text-cyan-300" />
               <p className="mt-4 text-3xl font-bold text-white">{workspaceStats.notes}</p>
               <p className="mt-2 text-xs text-white/40">Notes indexed</p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-5 backdrop-blur-xl">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
               <CheckCircle2 size={18} className="text-emerald-300" />
               <p className="mt-4 text-3xl font-bold text-white">{workspaceStats.openTasks}</p>
               <p className="mt-2 text-xs text-white/40">Open tasks</p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-5 backdrop-blur-xl">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
               <Sparkles size={18} className="text-violet-300" />
               <p className="mt-4 text-3xl font-bold text-white">{workspaceStats.pinnedNotes}</p>
               <p className="mt-2 text-xs text-white/40">Pinned notes</p>
@@ -422,7 +422,7 @@ export default function AssistantPage() {
           </div>
         </div>
 
-        <div className="flex min-h-[620px] flex-col rounded-3xl border border-white/10 bg-[#120632]/58 p-6 backdrop-blur-2xl sm:p-7">
+        <div className="flex min-h-[620px] flex-col rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-300">
@@ -437,7 +437,7 @@ export default function AssistantPage() {
 
             <button
               onClick={() => void clearChat()}
-              className="inline-flex h-10 items-center justify-center rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-xs font-medium text-white/60 transition hover:bg-[#532D84]/22 hover:text-white"
+              className="inline-flex h-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-xs font-medium text-white/60 transition hover:bg-white/[0.06] hover:text-white"
             >
               New Chat
             </button>
@@ -445,7 +445,7 @@ export default function AssistantPage() {
 
           <div className="mt-7 flex-1 space-y-4 overflow-y-auto pr-1">
             {historyLoading && (
-              <div className="flex max-w-[88%] items-center gap-3 rounded-3xl border border-white/10 bg-[#120632]/44 p-5 text-sm text-white/50">
+              <div className="flex max-w-[88%] items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.03] p-5 text-sm text-white/50">
                 <Loader2 size={16} className="animate-spin text-violet-300" />
                 Loading saved conversation...
               </div>
@@ -468,7 +468,7 @@ export default function AssistantPage() {
                   <div
                     className={`whitespace-pre-line rounded-3xl p-5 text-sm leading-7 ${
                       message.role === "user"
-                        ? "bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] text-white"
+                        ? "bg-white text-black"
                         : "border border-violet-400/20 bg-violet-400/10 text-white/70"
                     }`}
                   >
@@ -493,7 +493,7 @@ export default function AssistantPage() {
                       <button
                         onClick={() => void saveMessageAsNote(message)}
                         disabled={noteCreatingId === message.id}
-                        className="inline-flex h-10 items-center gap-2 rounded-2xl border border-[#AF77D5]/18 bg-[#532D84]/16 px-4 text-xs font-medium text-[#AF77D5] transition hover:bg-[#7E4EAC]/15 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex h-10 items-center gap-2 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 text-xs font-medium text-cyan-200 transition hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {noteCreatingId === message.id ? (
                           <Loader2 size={14} className="animate-spin" />
@@ -528,9 +528,9 @@ export default function AssistantPage() {
             )}
 
             {noteStatus && (
-              <div className="max-w-[88%] rounded-3xl border border-[#AF77D5]/18 bg-[#532D84]/16 p-5 text-sm leading-7 text-[#AF77D5]/75">
+              <div className="max-w-[88%] rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-5 text-sm leading-7 text-cyan-100/80">
                 Saved note:{" "}
-                <Link href={`/notes/${noteStatus.id}`} className="font-medium text-[#AF77D5] underline underline-offset-4">
+                <Link href={`/notes/${noteStatus.id}`} className="font-medium text-cyan-100 underline underline-offset-4">
                   {noteStatus.title}
                 </Link>
               </div>
@@ -542,7 +542,7 @@ export default function AssistantPage() {
               event.preventDefault();
               void sendMessage();
             }}
-            className="mt-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#120632]/44 p-3"
+            className="mt-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
           >
             <Brain size={18} className="ml-1 shrink-0 text-violet-300" />
             <input
@@ -553,7 +553,7 @@ export default function AssistantPage() {
             />
             <button
               disabled={!input.trim() || loading}
-              className="rounded-xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-3 py-2 text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl bg-white px-3 py-2 text-black transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Send message"
             >
               {loading ? <Loader2 size={16} className="animate-spin" /> : <CornerDownLeft size={16} />}

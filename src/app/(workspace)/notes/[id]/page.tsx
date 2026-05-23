@@ -196,7 +196,7 @@ export default function NoteDetailPage() {
   if (!note && !hasHydrated) {
     return (
       <div className="mx-auto w-full max-w-5xl pb-10">
-        <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-8 text-white/50">
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-white/50">
           Loading note...
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function NoteDetailPage() {
           Back to Notes
         </Link>
 
-        <div className="mt-8 rounded-3xl border border-white/10 bg-[#120632]/44 p-8 backdrop-blur-2xl">
+        <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-2xl">
           <h1 className="text-3xl font-bold text-white">Note not found</h1>
           <p className="mt-3 text-white/45">
             This note may have been deleted or does not exist in your workspace yet.
@@ -239,7 +239,7 @@ export default function NoteDetailPage() {
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => togglePinned(note.id)}
-              className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
+              className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
             >
               <Pin size={16} className={note.pinned ? "text-violet-300" : ""} />
               {note.pinned ? "Pinned" : "Pin"}
@@ -249,7 +249,7 @@ export default function NoteDetailPage() {
               <>
                 <button
                   onClick={() => setEditing(false)}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
                 >
                   <X size={16} />
                   Cancel
@@ -257,7 +257,7 @@ export default function NoteDetailPage() {
 
                 <button
                   onClick={() => void saveNote()}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-4 text-sm font-medium text-white transition hover:opacity-90"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-white px-4 text-sm font-medium text-black transition hover:opacity-90"
                 >
                   <Save size={16} />
                   Save
@@ -267,7 +267,7 @@ export default function NoteDetailPage() {
               <>
                 <button
                   onClick={() => void duplicateNote()}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
                 >
                   <Copy size={16} />
                   Duplicate
@@ -283,7 +283,7 @@ export default function NoteDetailPage() {
 
                 <button
                   onClick={startEditing}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-4 text-sm font-medium text-white transition hover:opacity-90"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-white px-4 text-sm font-medium text-black transition hover:opacity-90"
                 >
                   <Edit3 size={16} />
                   Edit
@@ -293,7 +293,7 @@ export default function NoteDetailPage() {
           </div>
         </div>
 
-        <section className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl sm:p-8">
+        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
           {editing ? (
             <div className="space-y-5">
               <label className="block">
@@ -301,7 +301,7 @@ export default function NoteDetailPage() {
                 <input
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none"
                 />
               </label>
 
@@ -310,7 +310,7 @@ export default function NoteDetailPage() {
                 <input
                   value={category}
                   onChange={(event) => setCategory(event.target.value)}
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none"
                 />
               </label>
             </div>
@@ -345,7 +345,7 @@ export default function NoteDetailPage() {
           {noteStats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-xl"
+              className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl"
             >
               <p className="text-sm text-white/45">{stat.label}</p>
               <p className="mt-4 truncate text-3xl font-bold tracking-tight text-white">{stat.value}</p>
@@ -355,7 +355,7 @@ export default function NoteDetailPage() {
 
         <section className="grid gap-8 xl:grid-cols-[1fr_360px]">
           <div className="space-y-8">
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl sm:p-8">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
               <div className="flex items-center gap-2">
                 <BookOpenText size={18} className="text-violet-300" />
                 <h2 className="text-xl font-semibold text-white">Study Content</h2>
@@ -366,7 +366,7 @@ export default function NoteDetailPage() {
                   value={content}
                   onChange={(event) => setContent(event.target.value)}
                   rows={14}
-                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-[#120632]/48 px-4 py-3 text-sm leading-7 text-white outline-none"
+                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-7 text-white outline-none"
                 />
               ) : (
                 <p className="mt-7 whitespace-pre-wrap leading-8 text-white/55">
@@ -375,7 +375,7 @@ export default function NoteDetailPage() {
               )}
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl sm:p-8">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2">
                   <Sparkles size={18} className="text-violet-400" />
@@ -403,7 +403,7 @@ export default function NoteDetailPage() {
                   value={summary}
                   onChange={(event) => setSummary(event.target.value)}
                   rows={5}
-                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-[#120632]/48 px-4 py-3 text-sm leading-7 text-white outline-none"
+                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-7 text-white outline-none"
                 />
               ) : (
                 <>
@@ -422,7 +422,7 @@ export default function NoteDetailPage() {
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={18} className="text-emerald-300" />
                 <h2 className="text-lg font-semibold text-white">Key Points</h2>
@@ -431,7 +431,7 @@ export default function NoteDetailPage() {
               {keyPoints.length > 0 ? (
                 <div className="mt-5 space-y-3">
                   {keyPoints.map((point) => (
-                    <div key={point} className="rounded-2xl border border-white/10 bg-[#120632]/48 p-4 text-sm leading-6 text-white/55">
+                    <div key={point} className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-6 text-white/55">
                       {point}
                     </div>
                   ))}
@@ -443,7 +443,7 @@ export default function NoteDetailPage() {
               )}
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl">
               <div className="flex items-center gap-2">
                 <FilePlus2 size={18} className="text-emerald-300" />
                 <h2 className="text-lg font-semibold text-white">Study Actions</h2>
@@ -455,7 +455,7 @@ export default function NoteDetailPage() {
 
               <button
                 onClick={() => void createStudyTasks()}
-                className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-4 text-sm font-medium text-white transition hover:opacity-90"
+                className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 text-sm font-medium text-black transition hover:opacity-90"
               >
                 <FilePlus2 size={16} />
                 Create Study Tasks
@@ -473,11 +473,11 @@ export default function NoteDetailPage() {
 
       {deleteOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070117]/68 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 backdrop-blur-md"
           onClick={() => setDeleteOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#120632] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
+            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0f0f0f] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 className="text-2xl font-semibold text-white">Delete note?</h2>
@@ -488,14 +488,14 @@ export default function NoteDetailPage() {
             <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 onClick={() => setDeleteOpen(false)}
-                className="h-12 rounded-2xl border border-white/10 bg-[#120632]/44 px-5 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
+                className="h-12 rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
               >
                 Cancel
               </button>
 
               <button
                 onClick={() => void removeNote()}
-                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-white transition hover:opacity-90"
+                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-black transition hover:opacity-90"
               >
                 Delete Note
               </button>
