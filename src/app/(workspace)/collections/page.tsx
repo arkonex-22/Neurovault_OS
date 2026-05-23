@@ -55,7 +55,7 @@ export default function CollectionsPage() {
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
+            <div className="flex w-fit items-center gap-2 rounded-full border border-[#E2A8FE]/20 bg-[#E2A8FE]/10 px-3 py-1 text-xs font-medium text-[#E2A8FE]">
               <FolderKanban size={14} />
               Knowledge library
             </div>
@@ -71,7 +71,7 @@ export default function CollectionsPage() {
 
           <Link
             href="/notes"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
           >
             <Plus size={17} />
             New Note
@@ -83,7 +83,7 @@ export default function CollectionsPage() {
         <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-7">
           <div className="flex items-center justify-between gap-4">
             <p className="text-sm text-white/45">Collections</p>
-            <Layers3 size={18} className="text-cyan-300" />
+            <Layers3 size={18} className="text-[#E2A8FE]" />
           </div>
           <p className="mt-5 text-4xl font-bold tracking-tight text-white">{collections.length}</p>
           <p className="mt-3 text-sm text-white/40">Study areas organized</p>
@@ -114,20 +114,20 @@ export default function CollectionsPage() {
             <Link
               key={collection.title}
               href={`/notes?category=${encodeURIComponent(collection.title)}`}
-              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.05] sm:p-7"
+              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#E2A8FE]/20 hover:bg-white/[0.05] sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="rounded-2xl bg-cyan-400/10 p-3 text-cyan-300">
+                <div className="rounded-2xl bg-[#E2A8FE]/10 p-3 text-[#E2A8FE]">
                   <Layers3 size={22} />
                 </div>
 
-                <ArrowRight size={17} className="text-white/30 transition group-hover:text-cyan-200" />
+                <ArrowRight size={17} className="text-white/30 transition group-hover:text-[#E2A8FE]" />
               </div>
 
               <h2 className="mt-8 text-2xl font-semibold text-white">{collection.title}</h2>
 
               <div className="mt-4 flex flex-wrap gap-3">
-                <span className="rounded-full bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200">
+                <span className="rounded-full bg-[#E2A8FE]/10 px-3 py-1 text-xs text-[#E2A8FE]">
                   {collection.count} {collection.count === 1 ? "note" : "notes"}
                 </span>
                 <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-200">
@@ -143,7 +143,7 @@ export default function CollectionsPage() {
               <p className="mt-5 line-clamp-2 leading-7 text-white/45">{collection.description}</p>
 
               {collection.latestNote && (
-                <div className="mt-7 rounded-2xl border border-white/10 bg-black/20 p-4">
+                <div className="mt-7 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4">
                   <p className="text-xs text-white/35">Latest note</p>
                   <p className="mt-2 truncate text-sm font-medium text-white/80">
                     {collection.latestNote.title}
@@ -154,14 +154,14 @@ export default function CollectionsPage() {
           ))
         ) : (
           <div className="rounded-3xl border border-dashed border-white/10 bg-white/[0.02] p-8 text-center md:col-span-2 xl:col-span-3">
-            <Sparkles size={24} className="mx-auto text-cyan-300" />
+            <Sparkles size={24} className="mx-auto text-[#E2A8FE]" />
             <h2 className="mt-5 text-2xl font-semibold text-white">No collections yet</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/45">
               Create your first note with a category, and NeuroVault will turn that category into a collection automatically.
             </p>
             <Link
               href="/notes"
-              className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-sm font-medium text-black transition hover:opacity-90"
+              className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90"
             >
               <Plus size={17} />
               Create a note
@@ -170,7 +170,7 @@ export default function CollectionsPage() {
         )}
       </section>
 
-      <section className="rounded-3xl border border-white/10 bg-black/20 p-6 backdrop-blur-xl sm:p-7">
+      <section className="rounded-3xl border border-white/10 bg-[#2E165B]/30 p-6 backdrop-blur-xl sm:p-7">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
             <div className="rounded-2xl bg-white/[0.04] p-3 text-white/70">
@@ -185,7 +185,7 @@ export default function CollectionsPage() {
             </div>
           </div>
 
-          <Link href="/notes" className="text-sm font-medium text-cyan-200 hover:text-white">
+          <Link href="/notes" className="text-sm font-medium text-[#E2A8FE] hover:text-white">
             Review notes
           </Link>
         </div>

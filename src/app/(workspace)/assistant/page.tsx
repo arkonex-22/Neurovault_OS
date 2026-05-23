@@ -392,7 +392,7 @@ export default function AssistantPage() {
                   key={suggestion}
                   onClick={() => void sendMessage(suggestion)}
                   disabled={loading}
-                  className="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/20 p-4 text-left text-sm text-white/70 transition-all duration-300 hover:border-violet-400/20 hover:bg-violet-400/10 hover:text-white sm:p-5"
+                  className="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-left text-sm text-white/70 transition-all duration-300 hover:border-violet-400/20 hover:bg-violet-400/10 hover:text-white sm:p-5"
                 >
                   <span>{suggestion}</span>
                   <Wand2 size={16} className="shrink-0 text-violet-300" />
@@ -403,7 +403,7 @@ export default function AssistantPage() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
-              <NotebookPen size={18} className="text-cyan-300" />
+              <NotebookPen size={18} className="text-[#E2A8FE]" />
               <p className="mt-4 text-3xl font-bold text-white">{workspaceStats.notes}</p>
               <p className="mt-2 text-xs text-white/40">Notes indexed</p>
             </div>
@@ -422,7 +422,7 @@ export default function AssistantPage() {
           </div>
         </div>
 
-        <div className="flex min-h-[620px] flex-col rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
+        <div className="flex min-h-[620px] flex-col rounded-3xl border border-white/10 bg-[#2E165B]/35 p-6 backdrop-blur-2xl sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-300">
@@ -468,7 +468,7 @@ export default function AssistantPage() {
                   <div
                     className={`whitespace-pre-line rounded-3xl p-5 text-sm leading-7 ${
                       message.role === "user"
-                        ? "bg-white text-black"
+                        ? "bg-[#E2A8FE] text-[#02000A]"
                         : "border border-violet-400/20 bg-violet-400/10 text-white/70"
                     }`}
                   >
@@ -493,7 +493,7 @@ export default function AssistantPage() {
                       <button
                         onClick={() => void saveMessageAsNote(message)}
                         disabled={noteCreatingId === message.id}
-                        className="inline-flex h-10 items-center gap-2 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 text-xs font-medium text-cyan-200 transition hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex h-10 items-center gap-2 rounded-2xl border border-[#E2A8FE]/20 bg-[#E2A8FE]/10 px-4 text-xs font-medium text-[#E2A8FE] transition hover:bg-[#E2A8FE]/15 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {noteCreatingId === message.id ? (
                           <Loader2 size={14} className="animate-spin" />
@@ -528,9 +528,9 @@ export default function AssistantPage() {
             )}
 
             {noteStatus && (
-              <div className="max-w-[88%] rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-5 text-sm leading-7 text-cyan-100/80">
+              <div className="max-w-[88%] rounded-3xl border border-[#E2A8FE]/20 bg-[#E2A8FE]/10 p-5 text-sm leading-7 text-[#E2A8FE]/80">
                 Saved note:{" "}
-                <Link href={`/notes/${noteStatus.id}`} className="font-medium text-cyan-100 underline underline-offset-4">
+                <Link href={`/notes/${noteStatus.id}`} className="font-medium text-[#E2A8FE] underline underline-offset-4">
                   {noteStatus.title}
                 </Link>
               </div>
@@ -553,7 +553,7 @@ export default function AssistantPage() {
             />
             <button
               disabled={!input.trim() || loading}
-              className="rounded-xl bg-white px-3 py-2 text-black transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl bg-[#E2A8FE] px-3 py-2 text-[#02000A] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Send message"
             >
               {loading ? <Loader2 size={16} className="animate-spin" /> : <CornerDownLeft size={16} />}

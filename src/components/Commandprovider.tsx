@@ -144,11 +144,11 @@ export default function CommandProvider({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 backdrop-blur-md sm:pt-32"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-24 backdrop-blur-md sm:pt-32"
           onClick={() => setCommandOpen(false)}
         >
           <div
-            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f]/95 shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
+            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/10 bg-[#120632]/95 shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5 text-white/60">
@@ -202,7 +202,7 @@ export default function CommandProvider({
                             : "text-white/65 hover:bg-white/[0.05] hover:text-white"
                         }`}
                       >
-                        <span className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-cyan-200">
+                        <span className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-[#E2A8FE]">
                           <Icon size={18} />
                         </span>
 

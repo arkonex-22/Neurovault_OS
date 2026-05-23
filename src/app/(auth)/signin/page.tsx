@@ -49,14 +49,14 @@ function SignInContent() {
   };
 
   return (
-    <div className="grid w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-black/35 shadow-[0_34px_120px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:min-h-[720px] lg:grid-cols-[1.06fr_0.94fr]">
-      <section className="relative hidden overflow-hidden border-r border-white/10 bg-[#070b12] p-8 lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_38%_38%,rgba(34,211,238,0.18),transparent_28%),radial-gradient(circle_at_52%_46%,rgba(167,139,250,0.20),transparent_34%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:42px_42px] opacity-35" />
+    <div className="grid w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#120632]/55 shadow-[0_34px_120px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:min-h-[720px] lg:grid-cols-[1.06fr_0.94fr]">
+      <section className="relative hidden overflow-hidden border-r border-white/10 bg-[#120632] p-8 lg:block">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_38%_38%,rgba(226,168,254,0.18),transparent_28%),radial-gradient(circle_at_52%_46%,rgba(226,168,254,0.20),transparent_34%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(226,168,254,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(226,168,254,0.025)_1px,transparent_1px)] bg-[size:42px_42px] opacity-35" />
         <div className="auth-scanline absolute left-0 top-0 h-32 w-full" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200 shadow-[0_0_32px_rgba(167,139,250,0.24)]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200 shadow-[0_0_32px_rgba(226,168,254,0.24)]">
             <Sparkles size={19} />
           </div>
           <div>
@@ -83,7 +83,7 @@ function SignInContent() {
         >
           <div className="relative z-10 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500 text-white shadow-[0_18px_45px_rgba(139,92,246,0.28)]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500 text-white shadow-[0_18px_45px_rgba(126,78,172,0.28)]">
                 <Brain size={22} />
               </div>
               <div>
@@ -92,7 +92,7 @@ function SignInContent() {
               </div>
             </div>
 
-            <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-[10px] font-medium text-cyan-100">
+            <span className="rounded-full border border-[#E2A8FE]/20 bg-[#E2A8FE]/10 px-3 py-1 text-[10px] font-medium text-[#E2A8FE]">
               ONLINE
             </span>
           </div>
@@ -102,18 +102,18 @@ function SignInContent() {
               <span>Workspace sync</span>
               <span>92%</span>
             </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/40">
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#120632]/60">
               <motion.div
                 animate={{ x: ["-25%", "0%", "-25%"] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="h-full w-[92%] rounded-full bg-gradient-to-r from-violet-400 via-cyan-300 to-violet-300"
+                className="h-full w-[92%] rounded-full bg-gradient-to-r from-violet-400 via-[#AF77D5] to-violet-300"
               />
             </div>
           </div>
 
           <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
             {["Notes", "Tasks", "AI"].map((item) => (
-              <div key={item} className="rounded-2xl border border-white/10 bg-black/20 px-3 py-2 text-center text-[11px] text-white/55">
+              <div key={item} className="rounded-2xl border border-white/10 bg-[#2E165B]/30 px-3 py-2 text-center text-[11px] text-white/55">
                 {item}
               </div>
             ))}
@@ -121,7 +121,7 @@ function SignInContent() {
         </motion.div>
 
         <div className="auth-terrain absolute inset-x-0 bottom-0 h-[46%] opacity-70 blur-[0.2px] [animation:auth-wave_8s_ease-in-out_infinite]" />
-        <div className="absolute bottom-0 left-0 right-0 h-52 bg-gradient-to-t from-[#070b12] via-[#070b12]/70 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-52 bg-gradient-to-t from-[#120632] via-[#120632]/70 to-transparent" />
 
         <div className="relative z-10 flex h-full flex-col justify-end">
           <motion.div
@@ -130,7 +130,7 @@ function SignInContent() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-md pb-8"
           >
-            <p className="mb-4 flex w-fit items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-xs font-medium text-cyan-100">
+            <p className="mb-4 flex w-fit items-center gap-2 rounded-full border border-[#E2A8FE]/20 bg-[#E2A8FE]/10 px-3 py-1 text-xs font-medium text-[#E2A8FE]">
               <Orbit size={14} />
               Premium study command layer
             </p>
@@ -145,15 +145,15 @@ function SignInContent() {
       </section>
 
       <section className="relative flex items-center justify-center overflow-hidden p-6 sm:p-8 lg:p-12">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_22%,rgba(167,139,250,0.16),transparent_34%),radial-gradient(circle_at_30%_88%,rgba(34,211,238,0.10),transparent_30%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_22%,rgba(226,168,254,0.16),transparent_34%),radial-gradient(circle_at_30%_88%,rgba(226,168,254,0.10),transparent_30%)]" />
 
-        <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#101723]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.42),0_0_70px_rgba(167,139,250,0.12)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_100px_rgba(0,0,0,0.48),0_0_90px_rgba(167,139,250,0.18)] sm:p-8">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(167,139,250,0.20),transparent_34%),radial-gradient(circle_at_90%_12%,rgba(34,211,238,0.12),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.10),transparent_34%)]" />
+        <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#2E165B]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.42),0_0_70px_rgba(226,168,254,0.12)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_100px_rgba(0,0,0,0.48),0_0_90px_rgba(226,168,254,0.18)] sm:p-8">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(226,168,254,0.20),transparent_34%),radial-gradient(circle_at_90%_12%,rgba(226,168,254,0.12),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.10),transparent_34%)]" />
           <div className="pointer-events-none absolute -right-20 -top-24 h-60 w-60 rounded-full bg-violet-400/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-8 h-52 w-52 rounded-full bg-cyan-300/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-8 h-52 w-52 rounded-full bg-[#E2A8FE]/10 blur-3xl" />
           <div className="relative z-10">
             <div className="flex items-center gap-3">
-              <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-200 shadow-[0_0_34px_rgba(167,139,250,0.18)]">
+              <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-200 shadow-[0_0_34px_rgba(226,168,254,0.18)]">
                 <Fingerprint size={22} />
               </div>
               <div>
@@ -163,8 +163,8 @@ function SignInContent() {
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 rounded-2xl border border-white/10 bg-black/20 p-1 text-sm">
-              <button className="rounded-xl bg-violet-400/15 px-4 py-3 font-medium text-white shadow-[0_0_28px_rgba(167,139,250,0.16)]">
+            <div className="mt-8 grid grid-cols-2 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-1 text-sm">
+              <button className="rounded-xl bg-violet-400/15 px-4 py-3 font-medium text-white shadow-[0_0_28px_rgba(226,168,254,0.16)]">
                 Login
               </button>
               <Link
@@ -175,7 +175,7 @@ function SignInContent() {
               </Link>
             </div>
 
-            <div className="mt-7 grid gap-3 rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/55">
+            <div className="mt-7 grid gap-3 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-sm text-white/55">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={15} className="text-emerald-300" />
                 Notes, tasks, and AI history stay scoped to your account.
@@ -185,7 +185,7 @@ function SignInContent() {
             <form onSubmit={submit} className="mt-7 space-y-4">
               <label className="block">
                 <span className="text-sm text-white/50">Email Address</span>
-                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 transition focus-within:border-violet-300/40 focus-within:bg-black/35">
+                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-[#2E165B]/35 px-4 transition focus-within:border-violet-300/40 focus-within:bg-[#120632]/55">
                   <Mail size={16} className="text-white/35" />
                   <input
                     type="email"
@@ -203,7 +203,7 @@ function SignInContent() {
                   Password
                   <span className="text-xs text-violet-200/70">Secure vault access</span>
                 </span>
-                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 transition focus-within:border-violet-300/40 focus-within:bg-black/35">
+                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-[#2E165B]/35 px-4 transition focus-within:border-violet-300/40 focus-within:bg-[#120632]/55">
                   <Lock size={16} className="text-white/35" />
                   <input
                     type="password"
@@ -226,7 +226,7 @@ function SignInContent() {
                 whileHover={{ y: -2, scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 disabled={loading}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-200 via-white to-cyan-100 text-sm font-semibold text-black shadow-[0_18px_48px_rgba(167,139,250,0.22)] transition hover:opacity-95 disabled:opacity-50"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-200 via-[#AF77D5] to-[#E2A8FE] text-sm font-semibold text-[#02000A] shadow-[0_18px_48px_rgba(226,168,254,0.22)] transition hover:opacity-95 disabled:opacity-50"
               >
                 {loading && <Loader2 size={16} className="animate-spin" />}
                 Enter Vault
@@ -240,11 +240,11 @@ function SignInContent() {
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/55">
+              <div className="rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-sm text-white/55">
                 <ShieldCheck size={16} className="mb-2 text-emerald-300" />
                 Mongo-backed data
               </div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/55">
+              <div className="rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-sm text-white/55">
                 <Sparkles size={16} className="mb-2 text-violet-200" />
                 Local AI capable
               </div>

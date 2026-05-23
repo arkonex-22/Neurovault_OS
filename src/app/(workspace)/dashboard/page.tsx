@@ -66,7 +66,7 @@ export default function DashboardPage() {
       <FadeIn>
         <section className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
           <div className="premium-surface overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-2xl sm:p-8 lg:p-10">
-            <div className="relative z-10 flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
+            <div className="relative z-10 flex w-fit items-center gap-2 rounded-full border border-[#E2A8FE]/20 bg-[#E2A8FE]/10 px-3 py-1 text-xs font-medium text-[#E2A8FE]">
               <Brain size={14} />
               Cognitive command center
             </div>
@@ -82,7 +82,7 @@ export default function DashboardPage() {
             <div className="relative z-10 mt-9 flex flex-wrap gap-4">
               <Link
                 href="/notes"
-                className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 py-3 text-sm font-medium text-[#02000A] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
               >
                 Continue notes
                 <ArrowRight size={16} />
@@ -98,22 +98,22 @@ export default function DashboardPage() {
             </div>
 
             <div className="relative z-10 mt-9 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div className="rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4">
                 <p className="text-xs text-white/40">Completion</p>
                 <p className="mt-2 text-2xl font-semibold text-white">{completionRate}%</p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div className="rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4">
                 <p className="text-xs text-white/40">Priority</p>
                 <p className="mt-2 text-2xl font-semibold text-white">{highPriorityTasks.length}</p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div className="rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4">
                 <p className="text-xs text-white/40">Collections</p>
                 <p className="mt-2 text-2xl font-semibold text-white">{collections.length}</p>
               </div>
             </div>
           </div>
 
-          <div className="premium-surface overflow-hidden rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
+          <div className="premium-surface overflow-hidden rounded-3xl border border-white/10 bg-[#2E165B]/35 p-6 backdrop-blur-2xl sm:p-7">
             <div className="relative z-10">
             <div className="flex items-center justify-between">
               <div>
@@ -121,7 +121,7 @@ export default function DashboardPage() {
                 <h2 className="mt-1 text-2xl font-semibold text-white">Study Queue</h2>
               </div>
 
-              <Target className="text-cyan-300" size={24} />
+              <Target className="text-[#E2A8FE]" size={24} />
             </div>
 
             <div className="mt-7 space-y-4">
@@ -129,7 +129,7 @@ export default function DashboardPage() {
                 focusItems.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-cyan-400/20 hover:bg-white/[0.05] sm:p-5"
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-[#E2A8FE]/20 hover:bg-white/[0.05] sm:p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -137,7 +137,7 @@ export default function DashboardPage() {
                         <p className="mt-1 text-xs text-white/40">{item.context}</p>
                       </div>
 
-                      <span className="rounded-full bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200">
+                      <span className="rounded-full bg-[#E2A8FE]/10 px-3 py-1 text-xs text-[#E2A8FE]">
                         {item.due}
                       </span>
                     </div>
@@ -160,7 +160,7 @@ export default function DashboardPage() {
             title="Knowledge Nodes"
             value={String(notes.length)}
             description="Notes currently indexed"
-            icon={<BookOpenText size={18} className="text-cyan-300" />}
+            icon={<BookOpenText size={18} className="text-[#E2A8FE]" />}
           />
         </FadeIn>
 
@@ -210,10 +210,10 @@ export default function DashboardPage() {
                   <Link
                     key={action.label}
                     href={action.href}
-                    className="group flex items-center justify-between rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/70 transition-all duration-300 hover:border-cyan-400/20 hover:bg-cyan-400/10 hover:text-white sm:p-5"
+                    className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-sm text-white/70 transition-all duration-300 hover:border-[#E2A8FE]/20 hover:bg-[#E2A8FE]/10 hover:text-white sm:p-5"
                   >
                     <span className="flex items-center gap-3">
-                      <Icon size={18} className="text-cyan-300" />
+                      <Icon size={18} className="text-[#E2A8FE]" />
                       {action.label}
                     </span>
                     <ArrowRight size={15} className="opacity-0 transition group-hover:opacity-100" />
@@ -232,7 +232,7 @@ export default function DashboardPage() {
                 <h2 className="mt-1 text-2xl font-semibold text-white">Notes</h2>
               </div>
 
-              <Link href="/notes" className="text-sm text-cyan-200 hover:text-white">
+              <Link href="/notes" className="text-sm text-[#E2A8FE] hover:text-white">
                 View all
               </Link>
             </div>
@@ -242,7 +242,7 @@ export default function DashboardPage() {
                 <Link
                   key={note.id}
                   href={`/notes/${note.id}`}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/20 p-4 transition-all duration-300 hover:border-cyan-400/20 hover:bg-white/[0.05] sm:p-5"
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 transition-all duration-300 hover:border-[#E2A8FE]/20 hover:bg-white/[0.05] sm:p-5"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium text-white">{note.title}</p>

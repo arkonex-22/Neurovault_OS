@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function AmbientBackground() {
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[#09090B]" />
+      <div className="absolute inset-0 bg-[#120632]" />
 
       <motion.div
         aria-hidden
@@ -47,7 +47,7 @@ export default function AmbientBackground() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute left-[-12%] top-[-18%] h-[680px] w-[680px] rounded-full bg-violet-500/25 blur-[150px]"
+        className="absolute left-[-12%] top-[-18%] h-[680px] w-[680px] rounded-full bg-[#7E4EAC]/30 blur-[150px]"
       />
 
       <motion.div
@@ -62,7 +62,7 @@ export default function AmbientBackground() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute right-[-16%] top-[8%] h-[620px] w-[620px] rounded-full bg-cyan-400/20 blur-[160px]"
+        className="absolute right-[-16%] top-[8%] h-[620px] w-[620px] rounded-full bg-[#AF77D5]/25 blur-[160px]"
       />
 
       <motion.div
@@ -76,13 +76,13 @@ export default function AmbientBackground() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.045] blur-[110px]"
+        className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E2A8FE]/10 blur-[110px]"
       />
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(167,139,250,0.10),transparent_36%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(34,211,238,0.09),transparent_34%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [animation:premium-grid-drift_22s_linear_infinite]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(9,9,11,0.16)_45%,rgba(9,9,11,0.82)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(226,168,254,0.10),transparent_36%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(226,168,254,0.09),transparent_34%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(226,168,254,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(226,168,254,0.035)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [animation:premium-grid-drift_22s_linear_infinite]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(46,22,91,0.18)_45%,rgba(2,0,10,0.62)_100%)]" />
     </div>
   );
 }

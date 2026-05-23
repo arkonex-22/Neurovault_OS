@@ -26,7 +26,7 @@ type ScheduleGroup = "overdue" | "today" | "upcoming" | "later" | "completed";
 const priorityStyles: Record<TaskPriority, string> = {
   high: "border-red-400/20 bg-red-400/10 text-red-200",
   medium: "border-amber-400/20 bg-amber-400/10 text-amber-200",
-  low: "border-cyan-400/20 bg-cyan-400/10 text-cyan-200",
+  low: "border-[#E2A8FE]/20 bg-[#E2A8FE]/10 text-[#E2A8FE]",
 };
 
 function toDateInputValue(due: string) {
@@ -289,7 +289,7 @@ export default function TasksPage() {
 
             <button
               onClick={openCreateDialog}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
             >
               <Plus size={17} />
               New Task
@@ -347,7 +347,7 @@ export default function TasksPage() {
               <select
                 value={priorityFilter}
                 onChange={(event) => setPriorityFilter(event.target.value as "all" | TaskPriority)}
-                className="h-10 rounded-2xl border border-white/10 bg-[#101014] px-4 text-xs font-medium text-white/70 outline-none"
+                className="h-10 rounded-2xl border border-white/10 bg-[#120632] px-4 text-xs font-medium text-white/70 outline-none"
                 aria-label="Filter by priority"
               >
                 <option value="all">All priority</option>
@@ -388,7 +388,7 @@ export default function TasksPage() {
                     {group.tasks.map((task) => (
                       <div
                         key={task.id}
-                        className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-black/20 p-4 transition hover:border-emerald-400/20 hover:bg-white/[0.04] sm:p-5 md:flex-row md:items-start md:justify-between"
+                        className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 transition hover:border-emerald-400/20 hover:bg-white/[0.04] sm:p-5 md:flex-row md:items-start md:justify-between"
                       >
                         <button
                           onClick={() => toggleTask(task.id)}
@@ -461,11 +461,11 @@ export default function TasksPage() {
 
       {dialogMode && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-20 backdrop-blur-md"
           onClick={closeDialog}
         >
           <div
-            className="w-full max-w-xl rounded-3xl border border-white/10 bg-[#0f0f0f] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
+            className="w-full max-w-xl rounded-3xl border border-white/10 bg-[#120632] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -536,7 +536,7 @@ export default function TasksPage() {
                   <select
                     value={priority}
                     onChange={(event) => setPriority(event.target.value as TaskPriority)}
-                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#101014] px-4 text-sm text-white outline-none"
+                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632] px-4 text-sm text-white outline-none"
                   >
                     <option value="high">High</option>
                     <option value="medium">Medium</option>
@@ -549,7 +549,7 @@ export default function TasksPage() {
                   <select
                     value={status}
                     onChange={(event) => setStatus(event.target.value as TaskStatus)}
-                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#101014] px-4 text-sm text-white outline-none"
+                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632] px-4 text-sm text-white outline-none"
                   >
                     <option value="todo">Todo</option>
                     <option value="done">Done</option>
@@ -569,7 +569,7 @@ export default function TasksPage() {
               <button
                 onClick={() => void submitTask()}
                 disabled={!title.trim()}
-                className="h-12 rounded-2xl bg-white px-5 text-sm font-medium text-black transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="h-12 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {dialogMode === "edit" ? "Save Task" : "Create Task"}
               </button>
@@ -580,11 +580,11 @@ export default function TasksPage() {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-24 backdrop-blur-md"
           onClick={() => setDeleteTarget(null)}
         >
           <div
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0f0f0f] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
+            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#120632] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 className="text-2xl font-semibold text-white">Delete task?</h2>
@@ -602,7 +602,7 @@ export default function TasksPage() {
 
               <button
                 onClick={() => void confirmDelete()}
-                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-black transition hover:opacity-90"
+                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90"
               >
                 Delete Task
               </button>

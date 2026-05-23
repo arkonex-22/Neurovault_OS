@@ -147,7 +147,7 @@ function NotesContent() {
 
             <button
               onClick={() => setCreateOpen(true)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
             >
               <Plus size={17} />
               New Note
@@ -209,7 +209,7 @@ function NotesContent() {
                 <select
                   value={sort}
                   onChange={(event) => setSort(event.target.value as NoteSort)}
-                  className="h-10 rounded-2xl border border-white/10 bg-[#101014] px-4 text-xs font-medium text-white/70 outline-none"
+                  className="h-10 rounded-2xl border border-white/10 bg-[#120632] px-4 text-xs font-medium text-white/70 outline-none"
                   aria-label="Sort notes"
                 >
                   <option value="recent">Recent first</option>
@@ -254,7 +254,7 @@ function NotesContent() {
                 </div>
 
                 <div className="relative flex items-start justify-between gap-4">
-                  <div className="max-w-full truncate rounded-2xl border border-white/10 bg-black/20 px-3 py-1 text-xs text-violet-300">
+                  <div className="max-w-full truncate rounded-2xl border border-white/10 bg-[#2E165B]/30 px-3 py-1 text-xs text-violet-300">
                     {note.category}
                   </div>
 
@@ -292,11 +292,11 @@ function NotesContent() {
 
       {createOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-20 backdrop-blur-md"
           onClick={() => setCreateOpen(false)}
         >
           <div
-            className="w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0f0f0f] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
+            className="w-full max-w-2xl rounded-3xl border border-white/10 bg-[#120632] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -371,7 +371,7 @@ function NotesContent() {
               <button
                 onClick={() => void createNote()}
                 disabled={!title.trim()}
-                className="h-12 rounded-2xl bg-white px-5 text-sm font-medium text-black transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="h-12 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Create Note
               </button>

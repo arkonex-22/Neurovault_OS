@@ -85,14 +85,14 @@ export default function AppShell({ children }: AppShellProps) {
   const pageCopy = getPageCopy(pathname);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#09090B] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#120632] text-white">
       <AmbientBackground />
 
       <div className="relative z-10 flex min-h-screen">
-        <aside className="premium-perspective hidden w-72 shrink-0 flex-col border-r border-white/10 bg-black/45 p-6 backdrop-blur-2xl md:flex">
+        <aside className="premium-perspective hidden w-72 shrink-0 flex-col border-r border-white/10 bg-[#120632]/65 p-6 backdrop-blur-2xl md:flex">
           <Link href="/dashboard" className="premium-surface group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-5 transition hover:-translate-y-0.5 hover:bg-white/[0.055]">
             <div className="relative z-10 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200 shadow-[0_0_34px_rgba(167,139,250,0.22)] transition group-hover:scale-105">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200 shadow-[0_0_34px_rgba(226,168,254,0.22)] transition group-hover:scale-105">
                 <Sparkles size={20} />
               </div>
 
@@ -118,14 +118,14 @@ export default function AppShell({ children }: AppShellProps) {
                     href={item.href}
                     className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-sm transition-all duration-300 ${
                       isActive
-                        ? "bg-white/[0.09] text-white shadow-[0_0_34px_rgba(139,92,246,0.18)]"
+                        ? "bg-white/[0.09] text-white shadow-[0_0_34px_rgba(126,78,172,0.18)]"
                         : "text-white/60 hover:bg-white/[0.055] hover:text-white"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="active-nav-glow"
-                        className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_18%_50%,rgba(167,139,250,0.28),transparent_42%)]"
+                        className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_18%_50%,rgba(226,168,254,0.28),transparent_42%)]"
                         transition={{ type: "spring", bounce: 0.18, duration: 0.55 }}
                       />
                     )}
@@ -140,7 +140,7 @@ export default function AppShell({ children }: AppShellProps) {
           <motion.div
             whileHover={{ rotateX: 2, rotateY: -4, y: -3 }}
             transition={{ duration: 0.25 }}
-            className="premium-surface mt-auto overflow-hidden rounded-3xl border border-violet-400/20 bg-violet-400/10 p-5 backdrop-blur-xl shadow-[0_0_50px_rgba(139,92,246,0.12)]"
+            className="premium-surface mt-auto overflow-hidden rounded-3xl border border-violet-400/20 bg-violet-400/10 p-5 backdrop-blur-xl shadow-[0_0_50px_rgba(126,78,172,0.12)]"
           >
             <div className="relative z-10 flex items-center gap-2">
               <Sparkles size={16} className="text-violet-200" />
@@ -153,15 +153,15 @@ export default function AppShell({ children }: AppShellProps) {
 
             <Link
               href="/assistant"
-              className="relative z-10 mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-medium text-black shadow-[0_14px_40px_rgba(255,255,255,0.12)] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+              className="relative z-10 mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-4 py-3 text-sm font-medium text-[#02000A] shadow-[0_14px_40px_rgba(255,255,255,0.12)] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
             >
               Open Assistant
             </Link>
           </motion.div>
         </aside>
 
-        <section className="relative min-w-0 flex-1 overflow-y-auto bg-black/10 px-5 py-5 pb-28 backdrop-blur-sm sm:px-6 md:px-8 md:py-8">
-          <header className="sticky top-0 z-30 -mx-5 border-b border-white/0 bg-[#09090B]/70 px-5 pb-4 pt-1 backdrop-blur-2xl sm:-mx-6 sm:px-6 md:-mx-8 md:px-8">
+        <section className="relative min-w-0 flex-1 overflow-y-auto bg-[#532D84]/10 px-5 py-5 pb-28 backdrop-blur-sm sm:px-6 md:px-8 md:py-8">
+          <header className="sticky top-0 z-30 -mx-5 border-b border-white/0 bg-[#120632]/70 px-5 pb-4 pt-1 backdrop-blur-2xl sm:-mx-6 sm:px-6 md:-mx-8 md:px-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-[0.24em] text-violet-200/70">
@@ -211,7 +211,7 @@ export default function AppShell({ children }: AppShellProps) {
         </section>
       </div>
 
-      <nav className="fixed inset-x-4 bottom-4 z-40 rounded-3xl border border-white/10 bg-black/80 p-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl md:hidden">
+      <nav className="fixed inset-x-4 bottom-4 z-40 rounded-3xl border border-white/10 bg-[#120632]/90 p-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl md:hidden">
         <div className="grid grid-cols-5 gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;

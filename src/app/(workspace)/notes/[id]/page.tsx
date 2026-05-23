@@ -257,7 +257,7 @@ export default function NoteDetailPage() {
 
                 <button
                   onClick={() => void saveNote()}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-white px-4 text-sm font-medium text-black transition hover:opacity-90"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#E2A8FE] px-4 text-sm font-medium text-[#02000A] transition hover:opacity-90"
                 >
                   <Save size={16} />
                   Save
@@ -283,7 +283,7 @@ export default function NoteDetailPage() {
 
                 <button
                   onClick={startEditing}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-white px-4 text-sm font-medium text-black transition hover:opacity-90"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#E2A8FE] px-4 text-sm font-medium text-[#02000A] transition hover:opacity-90"
                 >
                   <Edit3 size={16} />
                   Edit
@@ -301,7 +301,7 @@ export default function NoteDetailPage() {
                 <input
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 text-sm text-white outline-none"
                 />
               </label>
 
@@ -310,7 +310,7 @@ export default function NoteDetailPage() {
                 <input
                   value={category}
                   onChange={(event) => setCategory(event.target.value)}
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 text-sm text-white outline-none"
                 />
               </label>
             </div>
@@ -366,7 +366,7 @@ export default function NoteDetailPage() {
                   value={content}
                   onChange={(event) => setContent(event.target.value)}
                   rows={14}
-                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-7 text-white outline-none"
+                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 py-3 text-sm leading-7 text-white outline-none"
                 />
               ) : (
                 <p className="mt-7 whitespace-pre-wrap leading-8 text-white/55">
@@ -403,7 +403,7 @@ export default function NoteDetailPage() {
                   value={summary}
                   onChange={(event) => setSummary(event.target.value)}
                   rows={5}
-                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-7 text-white outline-none"
+                  className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 py-3 text-sm leading-7 text-white outline-none"
                 />
               ) : (
                 <>
@@ -431,7 +431,7 @@ export default function NoteDetailPage() {
               {keyPoints.length > 0 ? (
                 <div className="mt-5 space-y-3">
                   {keyPoints.map((point) => (
-                    <div key={point} className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-6 text-white/55">
+                    <div key={point} className="rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-sm leading-6 text-white/55">
                       {point}
                     </div>
                   ))}
@@ -455,7 +455,7 @@ export default function NoteDetailPage() {
 
               <button
                 onClick={() => void createStudyTasks()}
-                className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 text-sm font-medium text-black transition hover:opacity-90"
+                className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-4 text-sm font-medium text-[#02000A] transition hover:opacity-90"
               >
                 <FilePlus2 size={16} />
                 Create Study Tasks
@@ -473,11 +473,11 @@ export default function NoteDetailPage() {
 
       {deleteOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-24 backdrop-blur-md"
           onClick={() => setDeleteOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0f0f0f] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
+            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#120632] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 className="text-2xl font-semibold text-white">Delete note?</h2>
@@ -495,7 +495,7 @@ export default function NoteDetailPage() {
 
               <button
                 onClick={() => void removeNote()}
-                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-black transition hover:opacity-90"
+                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90"
               >
                 Delete Note
               </button>
