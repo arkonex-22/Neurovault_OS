@@ -56,9 +56,10 @@ const features = [
 function LogoMark() {
   return (
     <span className="relative block h-9 w-10">
-      <span className="absolute left-1 top-0 h-9 w-1 rounded-full bg-gradient-to-b from-cyan-300 via-violet-300 to-fuchsia-500 shadow-[0_0_18px_rgba(167,139,250,0.8)] [transform:rotate(30deg)]" />
-      <span className="absolute left-[18px] top-0 h-9 w-1 rounded-full bg-gradient-to-b from-violet-200 via-violet-500 to-indigo-500 shadow-[0_0_18px_rgba(139,92,246,0.75)] [transform:rotate(-30deg)]" />
-      <span className="absolute bottom-1 left-[9px] h-1 w-7 rounded-full bg-gradient-to-r from-cyan-300 to-violet-400 shadow-[0_0_14px_rgba(34,211,238,0.45)] [transform:rotate(30deg)]" />
+      <span className="absolute left-0 top-1 h-8 w-[3px] rounded-full bg-gradient-to-b from-cyan-300 to-violet-500 shadow-[0_0_18px_rgba(167,139,250,0.8)] [transform:rotate(28deg)]" />
+      <span className="absolute left-[14px] top-1 h-8 w-[3px] rounded-full bg-gradient-to-b from-fuchsia-300 to-violet-500 shadow-[0_0_18px_rgba(139,92,246,0.75)] [transform:rotate(-28deg)]" />
+      <span className="absolute left-[28px] top-1 h-8 w-[3px] rounded-full bg-gradient-to-b from-cyan-300 to-indigo-500 shadow-[0_0_18px_rgba(34,211,238,0.45)] [transform:rotate(28deg)]" />
+      <span className="absolute left-[8px] top-[17px] h-[3px] w-6 rounded-full bg-gradient-to-r from-violet-300 to-cyan-300 shadow-[0_0_14px_rgba(167,139,250,0.6)] [transform:rotate(28deg)]" />
     </span>
   );
 }
@@ -125,14 +126,14 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="relative flex flex-1">
-          <div className="relative z-20 w-[46%] pt-[100px]">
+        <div className="relative grid flex-1 grid-cols-1 gap-8 lg:grid-cols-[44%_56%]">
+          <div className="relative z-20 pt-[86px]">
             <div className="mb-8 inline-flex h-11 items-center gap-2 rounded-full border border-violet-400/50 bg-violet-500/10 px-5 text-[16px] text-white shadow-[0_0_28px_rgba(139,92,246,0.18)]">
               <Sparkles size={16} className="text-violet-200" />
               Your AI-native Student OS
             </div>
 
-            <h1 className="max-w-[650px] text-[72px] font-black leading-[1.12] tracking-[-0.06em] text-white drop-shadow-[0_10px_26px_rgba(0,0,0,0.38)]">
+            <h1 className="max-w-[610px] text-[64px] font-black leading-[1.14] tracking-[-0.055em] text-white drop-shadow-[0_10px_26px_rgba(0,0,0,0.38)] xl:text-[70px]">
               Study Smarter.
               <br />
               Organize Better.
@@ -142,7 +143,7 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[640px] text-[20px] leading-[1.65] text-white/58">
+            <p className="mt-6 max-w-[590px] text-[20px] leading-[1.65] text-white/58">
               Neurovault_OS combines the power of AI with intelligent organization to help you capture knowledge,
               manage tasks, and stay focused.
             </p>
@@ -171,13 +172,13 @@ export default function Home() {
             initial={{ opacity: 0, x: 42, rotate: -1 }}
             animate={{ opacity: 1, x: 0, rotate: -4.5 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-[-8px] top-[92px] hidden h-[540px] w-[760px] origin-center rounded-[28px] border border-violet-300/38 bg-[#080a17]/90 shadow-[0_44px_130px_rgba(0,0,0,0.58),0_0_92px_rgba(139,92,246,0.34)] backdrop-blur-2xl lg:block"
+            className="relative right-[-78px] top-[98px] hidden h-[500px] w-[720px] origin-right rounded-[28px] border border-violet-300/38 bg-[#080a17]/90 shadow-[0_44px_130px_rgba(0,0,0,0.58),0_0_92px_rgba(139,92,246,0.34)] backdrop-blur-2xl lg:block xl:right-[-104px] xl:h-[530px] xl:w-[760px]"
           >
             <div className="absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_75%_80%,rgba(139,92,246,0.30),transparent_29%),radial-gradient(circle_at_43%_18%,rgba(34,211,238,0.10),transparent_26%),linear-gradient(135deg,rgba(255,255,255,0.08),transparent_35%)]" />
             <div className="absolute inset-0 rounded-[28px] border border-white/5" />
 
-            <aside className="absolute left-0 top-0 h-full w-[142px] rounded-l-[28px] border-r border-white/10 bg-black/22 px-6 py-7">
-              <div className="mb-8 flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-500/16 text-violet-200">
+            <aside className="absolute left-0 top-0 h-full w-[136px] rounded-l-[28px] border-r border-white/10 bg-black/22 px-6 py-7 xl:w-[142px]">
+              <div className="mb-8 flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-500/16 text-violet-200 [&>span]:scale-75">
                 <LogoMark />
               </div>
               <div className="space-y-[13px]">
@@ -198,7 +199,7 @@ export default function Home() {
               </div>
             </aside>
 
-            <div className="relative ml-[142px] p-8">
+            <div className="relative ml-[136px] p-7 xl:ml-[142px] xl:p-8">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-[22px] font-semibold italic">Dashboard</h2>
                 <div className="flex gap-3">
@@ -209,8 +210,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-[1.35fr_0.7fr_0.7fr_0.86fr] gap-4">
-                <div className="h-[116px] rounded-2xl border border-violet-300/25 bg-violet-600/16 p-5">
+              <div className="grid grid-cols-[1.35fr_0.7fr_0.7fr_0.86fr] gap-3 xl:gap-4">
+                <div className="h-[106px] rounded-2xl border border-violet-300/25 bg-violet-600/16 p-5 xl:h-[116px]">
                   <div className="flex justify-between text-[12px] text-white/68">
                     <span>Welcome back,</span>
                     <ArrowRight size={15} className="-rotate-45" />
@@ -222,12 +223,12 @@ export default function Home() {
                 {statCards.map((card) => {
                   const Icon = card.icon;
                   return (
-                    <div key={card.label} className="h-[116px] rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+                    <div key={card.label} className="h-[106px] rounded-2xl border border-white/10 bg-white/[0.035] p-4 xl:h-[116px]">
                       <div className="flex items-center justify-between text-[12px] text-white/62">
                         <span>{card.label}</span>
                         <ArrowRight size={12} />
                       </div>
-                      <p className="mt-3 text-[28px] font-semibold">{card.value}</p>
+                      <p className="mt-2 text-[26px] font-semibold xl:mt-3 xl:text-[28px]">{card.value}</p>
                       <div className="mt-2 flex items-center justify-between">
                         <span className={`text-[11px] ${card.color}`}>{card.delta}</span>
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/20 text-violet-200">
@@ -239,8 +240,8 @@ export default function Home() {
                 })}
               </div>
 
-              <div className="mt-6 grid grid-cols-[1fr_1.05fr] gap-5">
-                <div className="h-[220px] rounded-2xl border border-white/10 bg-white/[0.035] p-5">
+              <div className="mt-5 grid grid-cols-[1fr_1.05fr] gap-4 xl:mt-6 xl:gap-5">
+                <div className="h-[205px] rounded-2xl border border-white/10 bg-white/[0.035] p-5 xl:h-[220px]">
                   <div className="mb-5 flex items-center justify-between">
                     <h3 className="text-[15px] font-medium">Recent Notes</h3>
                     <ArrowRight size={15} />
@@ -261,7 +262,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="relative h-[220px] overflow-hidden rounded-2xl border border-violet-300/25 bg-violet-600/14 p-5">
+                <div className="relative h-[205px] overflow-hidden rounded-2xl border border-violet-300/25 bg-violet-600/14 p-5 xl:h-[220px]">
                   <div className="relative z-10 flex items-center justify-between">
                     <div>
                       <h3 className="text-[15px] font-medium">AI Assistant</h3>
@@ -282,18 +283,18 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <section id="features" className="relative z-30 mb-9 rounded-[24px] border border-white/10 bg-white/[0.035] px-8 py-7 shadow-[0_24px_94px_rgba(0,0,0,0.42)] backdrop-blur-2xl">
+        <section id="features" className="relative z-30 mb-8 mt-8 rounded-[24px] border border-white/10 bg-white/[0.035] px-8 py-6 shadow-[0_24px_94px_rgba(0,0,0,0.42)] backdrop-blur-2xl">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div key={feature.title} className="flex min-h-[88px] gap-5 border-white/10 md:border-r md:pr-6 last:md:border-r-0">
-                  <span className={`flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${feature.bg} text-white shadow-[0_0_36px_rgba(139,92,246,0.28)]`}>
-                    <Icon size={31} />
+                <div key={feature.title} className="flex min-h-[80px] gap-5 border-white/10 md:border-r md:pr-6 last:md:border-r-0">
+                  <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${feature.bg} text-white shadow-[0_0_36px_rgba(139,92,246,0.28)] xl:h-[68px] xl:w-[68px]`}>
+                    <Icon size={29} />
                   </span>
                   <span>
                     <strong className="block text-[17px] font-semibold">{feature.title}</strong>
-                    <span className="mt-3 block text-[16px] leading-6 text-white/56">{feature.copy}</span>
+                    <span className="mt-2 block text-[15px] leading-6 text-white/56 xl:text-[16px]">{feature.copy}</span>
                   </span>
                 </div>
               );
