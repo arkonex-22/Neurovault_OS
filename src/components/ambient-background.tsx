@@ -5,61 +5,84 @@ import { motion } from "framer-motion";
 export default function AmbientBackground() {
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
-
-      {/* Base Dark Layer */}
       <div className="absolute inset-0 bg-[#09090B]" />
 
-      {/* Purple Ambient Orb */}
       <motion.div
+        aria-hidden
         animate={{
-          x: [0, 40, 0],
-          y: [0, -30, 0],
+          rotate: 360,
+          scale: [1, 1.06, 1],
         }}
         transition={{
-          duration: 18,
+          duration: 42,
+          ease: "linear",
+          repeat: Infinity,
+        }}
+        className="premium-ring absolute left-[56%] top-[42%] h-[980px] w-[980px] -translate-x-1/2 -translate-y-1/2 opacity-70"
+      />
+
+      <motion.div
+        aria-hidden
+        animate={{
+          rotate: -360,
+          scale: [1.04, 0.96, 1.04],
+        }}
+        transition={{
+          duration: 58,
+          ease: "linear",
+          repeat: Infinity,
+        }}
+        className="premium-ring absolute left-[52%] top-[45%] h-[660px] w-[660px] -translate-x-1/2 -translate-y-1/2 opacity-50"
+      />
+
+      <motion.div
+        aria-hidden
+        animate={{
+          x: [0, 52, -18, 0],
+          y: [0, -36, 24, 0],
+          opacity: [0.16, 0.24, 0.18, 0.16],
+        }}
+        transition={{
+          duration: 22,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute left-[-10%] top-[-10%] h-[600px] w-[600px] rounded-full bg-violet-500/20 blur-[160px]"
+        className="absolute left-[-12%] top-[-18%] h-[680px] w-[680px] rounded-full bg-violet-500/25 blur-[150px]"
       />
 
-      {/* Blue Ambient Orb */}
       <motion.div
+        aria-hidden
         animate={{
-          x: [0, -40, 0],
-          y: [0, 50, 0],
+          x: [0, -48, 18, 0],
+          y: [0, 58, -18, 0],
+          opacity: [0.14, 0.22, 0.16, 0.14],
         }}
         transition={{
-          duration: 24,
+          duration: 28,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute right-[-10%] top-[15%] h-[500px] w-[500px] rounded-full bg-blue-500/20 blur-[160px]"
+        className="absolute right-[-16%] top-[8%] h-[620px] w-[620px] rounded-full bg-cyan-400/20 blur-[160px]"
       />
 
-      {/* Center Energy Glow */}
       <motion.div
+        aria-hidden
         animate={{
-          scale: [1, 1.1, 1],
-          opacity: [0.3, 0.6, 0.3],
+          scale: [1, 1.14, 1],
+          opacity: [0.18, 0.34, 0.18],
         }}
         transition={{
-          duration: 10,
+          duration: 12,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/10 blur-[120px]"
+        className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.045] blur-[110px]"
       />
 
-      {/* Cinematic Fog */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(139,92,246,0.08),transparent_40%)]" />
-
-      {/* Blue Depth Fog */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.08),transparent_35%)]" />
-
-      {/* Soft Center Atmosphere */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03),transparent_60%)]" />
-
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(167,139,250,0.10),transparent_36%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(34,211,238,0.09),transparent_34%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [animation:premium-grid-drift_22s_linear_infinite]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(9,9,11,0.16)_45%,rgba(9,9,11,0.82)_100%)]" />
     </div>
   );
 }

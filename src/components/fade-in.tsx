@@ -16,15 +16,18 @@ export default function FadeIn({
     <motion.div
       initial={{
         opacity: 0,
-        y: 12,
+        y: 18,
+        filter: "blur(8px)",
       }}
       animate={{
         opacity: 1,
         y: 0,
+        filter: "blur(0px)",
       }}
       transition={{
-        duration: 0.4,
+        duration: 0.55,
         delay,
+        ease: [0.16, 1, 0.3, 1],
       }}
     >
       {children}

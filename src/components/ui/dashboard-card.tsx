@@ -24,12 +24,12 @@ export default function DashboardCard({
       transition={{
         duration: 0.2,
       }}
-      className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-7"
+      className="premium-surface group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl sm:p-7"
     >
 
       <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 transition group-hover:opacity-100" />
 
-      <div className="relative">
+      <div className="relative z-10">
         <div className="flex items-center justify-between">
           <p className="text-sm text-white/50">
             {title}

@@ -65,21 +65,21 @@ export default function DashboardPage() {
     <div className="mx-auto w-full max-w-7xl space-y-10 pb-10">
       <FadeIn>
         <section className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8 lg:p-10">
-            <div className="flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
+          <div className="premium-surface overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-2xl sm:p-8 lg:p-10">
+            <div className="relative z-10 flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
               <Brain size={14} />
               Cognitive command center
             </div>
 
-            <h1 className="mt-7 max-w-3xl text-4xl font-bold tracking-tight text-white md:text-6xl">
+            <h1 className="relative z-10 mt-7 max-w-3xl text-4xl font-bold tracking-tight text-white md:text-6xl">
               Your study system is online.
             </h1>
 
-            <p className="mt-5 max-w-2xl text-sm leading-6 text-white/50 md:text-base">
+            <p className="relative z-10 mt-5 max-w-2xl text-sm leading-6 text-white/50 md:text-base">
               Capture notes, track study momentum, and let the assistant surface the next useful move from your workspace.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="relative z-10 mt-9 flex flex-wrap gap-4">
               <Link
                 href="/notes"
                 className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
@@ -97,7 +97,7 @@ export default function DashboardPage() {
               </Link>
             </div>
 
-            <div className="mt-9 grid gap-4 sm:grid-cols-3">
+            <div className="relative z-10 mt-9 grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <p className="text-xs text-white/40">Completion</p>
                 <p className="mt-2 text-2xl font-semibold text-white">{completionRate}%</p>
@@ -113,7 +113,8 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
+          <div className="premium-surface overflow-hidden rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
+            <div className="relative z-10">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-white/45">Today&apos;s focus</p>
@@ -147,6 +148,7 @@ export default function DashboardPage() {
                   All clear. Add a task to build your next focus queue.
                 </div>
               )}
+            </div>
             </div>
           </div>
         </section>

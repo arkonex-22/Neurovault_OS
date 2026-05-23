@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 import AmbientBackground from "@/components/ambient-background";
 import { useCommand } from "@/components/Commandprovider";
@@ -88,10 +89,10 @@ export default function AppShell({ children }: AppShellProps) {
       <AmbientBackground />
 
       <div className="relative z-10 flex min-h-screen">
-        <aside className="hidden w-72 shrink-0 flex-col border-r border-white/10 bg-black/45 p-6 backdrop-blur-2xl md:flex">
-          <Link href="/dashboard" className="block rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition hover:bg-white/[0.05]">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200">
+        <aside className="premium-perspective hidden w-72 shrink-0 flex-col border-r border-white/10 bg-black/45 p-6 backdrop-blur-2xl md:flex">
+          <Link href="/dashboard" className="premium-surface group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-5 transition hover:-translate-y-0.5 hover:bg-white/[0.055]">
+            <div className="relative z-10 flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200 shadow-[0_0_34px_rgba(167,139,250,0.22)] transition group-hover:scale-105">
                 <Sparkles size={20} />
               </div>
 
@@ -108,39 +109,55 @@ export default function AppShell({ children }: AppShellProps) {
               const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               return (
-                <Link
+                <motion.div
                   key={item.label}
-                  href={item.href}
-                  className={`group flex items-center gap-3 rounded-2xl px-4 py-3 text-sm transition-all duration-300 ${
-                    isActive
-                      ? "bg-white/[0.08] text-white shadow-[0_0_30px_rgba(139,92,246,0.15)]"
-                      : "text-white/60 hover:bg-white/[0.05] hover:text-white"
-                  }`}
+                  whileHover={{ x: 4 }}
+                  transition={{ duration: 0.18 }}
                 >
-                  <Icon size={18} className="transition-transform duration-300 group-hover:scale-110" />
-                  {item.label}
-                </Link>
+                  <Link
+                    href={item.href}
+                    className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-sm transition-all duration-300 ${
+                      isActive
+                        ? "bg-white/[0.09] text-white shadow-[0_0_34px_rgba(139,92,246,0.18)]"
+                        : "text-white/60 hover:bg-white/[0.055] hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-nav-glow"
+                        className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_18%_50%,rgba(167,139,250,0.28),transparent_42%)]"
+                        transition={{ type: "spring", bounce: 0.18, duration: 0.55 }}
+                      />
+                    )}
+                    <Icon size={18} className="relative z-10 transition-transform duration-300 group-hover:scale-110" />
+                    <span className="relative z-10">{item.label}</span>
+                  </Link>
+                </motion.div>
               );
             })}
           </nav>
 
-          <div className="mt-auto rounded-3xl border border-violet-400/20 bg-violet-400/10 p-5 backdrop-blur-xl shadow-[0_0_50px_rgba(139,92,246,0.12)]">
-            <div className="flex items-center gap-2">
+          <motion.div
+            whileHover={{ rotateX: 2, rotateY: -4, y: -3 }}
+            transition={{ duration: 0.25 }}
+            className="premium-surface mt-auto overflow-hidden rounded-3xl border border-violet-400/20 bg-violet-400/10 p-5 backdrop-blur-xl shadow-[0_0_50px_rgba(139,92,246,0.12)]"
+          >
+            <div className="relative z-10 flex items-center gap-2">
               <Sparkles size={16} className="text-violet-200" />
               <p className="text-sm font-medium">NeuroVault AI</p>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-white/55">
+            <p className="relative z-10 mt-3 text-xs leading-relaxed text-white/55">
               Local-first intelligence for your notes, tasks, and study flow.
             </p>
 
             <Link
               href="/assistant"
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+              className="relative z-10 mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-medium text-black shadow-[0_14px_40px_rgba(255,255,255,0.12)] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
             >
               Open Assistant
             </Link>
-          </div>
+          </motion.div>
         </aside>
 
         <section className="relative min-w-0 flex-1 overflow-y-auto bg-black/10 px-5 py-5 pb-28 backdrop-blur-sm sm:px-6 md:px-8 md:py-8">
@@ -159,26 +176,38 @@ export default function AppShell({ children }: AppShellProps) {
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <button
+                <motion.button
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => command?.setOpen(true)}
-                  className="flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white/70 backdrop-blur-xl transition-all duration-300 hover:bg-white/[0.06] hover:text-white"
+                  className="flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white/70 shadow-[0_12px_36px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 hover:bg-white/[0.07] hover:text-white"
                 >
                   <Search size={16} />
                   Quick Search
-                </button>
+                </motion.button>
 
-                <button
+                <motion.button
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => signOut({ callbackUrl: "/signin" })}
-                  className="flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white/70 backdrop-blur-xl transition-all duration-300 hover:bg-white/[0.06] hover:text-white"
+                  className="flex h-11 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white/70 shadow-[0_12px_36px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 hover:bg-white/[0.07] hover:text-white"
                 >
                   <LogOut size={16} />
                   Sign out
-                </button>
+                </motion.button>
               </div>
             </div>
           </header>
 
-          <div className="mt-8 md:mt-10">{children}</div>
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 md:mt-10"
+          >
+            {children}
+          </motion.div>
         </section>
       </div>
 
