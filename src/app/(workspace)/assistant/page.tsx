@@ -8,6 +8,7 @@ import {
   CornerDownLeft,
   Loader2,
   NotebookPen,
+  Plus,
   Sparkles,
   Wand2,
 } from "lucide-react";
@@ -83,18 +84,34 @@ function createWorkspaceAnswer(
   return `I found ${matchingNotes.length || 1} relevant note${(matchingNotes.length || 1) === 1 ? "" : "s"}. Start with ${primaryNote.title}, then handle ${openTasks.length} open task${openTasks.length === 1 ? "" : "s"} in your queue.`;
 }
 
+function createTaskTitleFromMessage(content: string) {
+  const lines = content
+    .split("\n")
+    .map((line) => line.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim())
+    .filter(Boolean);
+  const actionLine =
+    lines.find((line) => /^(create|review|summarize|revise|clean|add|turn|link|start|focus)\b/i.test(line)) ??
+    lines.find((line) => line.length > 12) ??
+    "Review assistant recommendation";
+
+  return actionLine.length > 86 ? `${actionLine.slice(0, 83)}...` : actionLine;
+}
+
 export default function AssistantPage() {
   const notes = useNotesStore((state) => state.notes);
   const loadNotes = useNotesStore((state) => state.loadNotes);
   const notesSyncMode = useNotesStore((state) => state.syncMode);
   const tasks = useTasksStore((state) => state.tasks);
   const loadTasks = useTasksStore((state) => state.loadTasks);
+  const addTask = useTasksStore((state) => state.addTask);
   const tasksSyncMode = useTasksStore((state) => state.syncMode);
   const [input, setInput] = useState("");
   const [aiMode, setAiMode] = useState<"ai" | "ollama" | "local">("local");
   const [loading, setLoading] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [taskStatus, setTaskStatus] = useState<string | null>(null);
+  const [taskCreatingId, setTaskCreatingId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -229,6 +246,30 @@ export default function AssistantPage() {
     }
   };
 
+  const createTaskFromMessage = async (message: Message) => {
+    if (taskCreatingId) {
+      return;
+    }
+
+    const title = createTaskTitleFromMessage(message.content);
+
+    setTaskCreatingId(message.id);
+    setTaskStatus(null);
+
+    try {
+      await addTask({
+        title,
+        context: "AI Assistant",
+        due: "Today",
+      });
+      setTaskStatus(`Task created: ${title}`);
+    } catch {
+      setTaskStatus("Could not create task from this answer.");
+    } finally {
+      setTaskCreatingId(null);
+    }
+  };
+
   return (
     <div className="mx-auto w-full max-w-7xl space-y-10 pb-10">
       <section className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -303,18 +344,48 @@ export default function AssistantPage() {
               </div>
             )}
 
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`max-w-[88%] whitespace-pre-line rounded-3xl p-5 text-sm leading-7 ${
-                  message.role === "user"
-                    ? "ml-auto bg-white text-black"
-                    : "border border-violet-400/20 bg-violet-400/10 text-white/70"
-                }`}
-              >
-                {message.content}
-              </div>
-            ))}
+            {messages.map((message) => {
+              const canCreateTask =
+                message.role === "assistant" &&
+                message.id !== "welcome" &&
+                message.content.trim().length > 0;
+
+              return (
+                <div
+                  key={message.id}
+                  className={`max-w-[88%] ${
+                    message.role === "user" ? "ml-auto" : ""
+                  }`}
+                >
+                  <div
+                    className={`whitespace-pre-line rounded-3xl p-5 text-sm leading-7 ${
+                      message.role === "user"
+                        ? "bg-white text-black"
+                        : "border border-violet-400/20 bg-violet-400/10 text-white/70"
+                    }`}
+                  >
+                    {message.content}
+                  </div>
+
+                  {canCreateTask && (
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      <button
+                        onClick={() => void createTaskFromMessage(message)}
+                        disabled={taskCreatingId === message.id}
+                        className="inline-flex h-10 items-center gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 text-xs font-medium text-emerald-200 transition hover:bg-emerald-400/15 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {taskCreatingId === message.id ? (
+                          <Loader2 size={14} className="animate-spin" />
+                        ) : (
+                          <Plus size={14} />
+                        )}
+                        Create Task
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
 
             {loading && (
               <div className="flex max-w-[88%] items-center gap-3 rounded-3xl border border-violet-400/20 bg-violet-400/10 p-5 text-sm text-white/60">
@@ -326,6 +397,12 @@ export default function AssistantPage() {
             {error && (
               <div className="max-w-[88%] rounded-3xl border border-amber-400/20 bg-amber-400/10 p-5 text-sm leading-7 text-amber-100/80">
                 {error}
+              </div>
+            )}
+
+            {taskStatus && (
+              <div className="max-w-[88%] rounded-3xl border border-emerald-400/20 bg-emerald-400/10 p-5 text-sm leading-7 text-emerald-100/80">
+                {taskStatus}
               </div>
             )}
           </div>
