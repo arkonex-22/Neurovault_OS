@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Bot,
   Brain,
@@ -97,9 +98,27 @@ function createTaskTitleFromMessage(content: string) {
   return actionLine.length > 86 ? `${actionLine.slice(0, 83)}...` : actionLine;
 }
 
+function createNoteTitleFromMessage(content: string) {
+  const firstMeaningfulLine =
+    content
+      .split("\n")
+      .map((line) => line.replace(/^\s*(?:[-*#]|\d+[.)])\s*/, "").trim())
+      .find((line) => line.length > 12) ?? "Assistant Insight";
+  const withoutMarkdown = firstMeaningfulLine.replace(/\*\*/g, "").replace(/`/g, "");
+
+  return withoutMarkdown.length > 72 ? `${withoutMarkdown.slice(0, 69)}...` : withoutMarkdown;
+}
+
+function createExcerpt(content: string) {
+  const trimmed = content.trim();
+
+  return trimmed.length > 140 ? `${trimmed.slice(0, 137)}...` : trimmed;
+}
+
 export default function AssistantPage() {
   const notes = useNotesStore((state) => state.notes);
   const loadNotes = useNotesStore((state) => state.loadNotes);
+  const addNote = useNotesStore((state) => state.addNote);
   const notesSyncMode = useNotesStore((state) => state.syncMode);
   const tasks = useTasksStore((state) => state.tasks);
   const loadTasks = useTasksStore((state) => state.loadTasks);
@@ -112,6 +131,8 @@ export default function AssistantPage() {
   const [error, setError] = useState<string | null>(null);
   const [taskStatus, setTaskStatus] = useState<string | null>(null);
   const [taskCreatingId, setTaskCreatingId] = useState<string | null>(null);
+  const [noteStatus, setNoteStatus] = useState<{ title: string; id: string } | null>(null);
+  const [noteCreatingId, setNoteCreatingId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -270,6 +291,33 @@ export default function AssistantPage() {
     }
   };
 
+  const saveMessageAsNote = async (message: Message) => {
+    if (noteCreatingId) {
+      return;
+    }
+
+    const title = createNoteTitleFromMessage(message.content);
+
+    setNoteCreatingId(message.id);
+    setNoteStatus(null);
+
+    try {
+      const id = await addNote({
+        title,
+        category: "AI Assistant",
+        content: message.content,
+        excerpt: createExcerpt(message.content),
+        summary: "Saved from an assistant response.",
+      });
+
+      setNoteStatus({ title, id });
+    } catch {
+      setError("Could not save this answer as a note.");
+    } finally {
+      setNoteCreatingId(null);
+    }
+  };
+
   return (
     <div className="mx-auto w-full max-w-7xl space-y-10 pb-10">
       <section className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -381,6 +429,19 @@ export default function AssistantPage() {
                         )}
                         Create Task
                       </button>
+
+                      <button
+                        onClick={() => void saveMessageAsNote(message)}
+                        disabled={noteCreatingId === message.id}
+                        className="inline-flex h-10 items-center gap-2 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 text-xs font-medium text-cyan-200 transition hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {noteCreatingId === message.id ? (
+                          <Loader2 size={14} className="animate-spin" />
+                        ) : (
+                          <NotebookPen size={14} />
+                        )}
+                        Save as Note
+                      </button>
                     </div>
                   )}
                 </div>
@@ -403,6 +464,15 @@ export default function AssistantPage() {
             {taskStatus && (
               <div className="max-w-[88%] rounded-3xl border border-emerald-400/20 bg-emerald-400/10 p-5 text-sm leading-7 text-emerald-100/80">
                 {taskStatus}
+              </div>
+            )}
+
+            {noteStatus && (
+              <div className="max-w-[88%] rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-5 text-sm leading-7 text-cyan-100/80">
+                Saved note:{" "}
+                <Link href={`/notes/${noteStatus.id}`} className="font-medium text-cyan-100 underline underline-offset-4">
+                  {noteStatus.title}
+                </Link>
               </div>
             )}
           </div>
