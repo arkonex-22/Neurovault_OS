@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function AmbientBackground() {
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[#02000A]" />
+      <div className="absolute inset-0 bg-[#070117]" />
 
       <motion.div
         aria-hidden
@@ -82,7 +82,7 @@ export default function AmbientBackground() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(83,45,132,0.16),transparent_36%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(46,22,91,0.24),transparent_34%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(175,119,213,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(175,119,213,0.018)_1px,transparent_1px)] bg-[size:48px_48px] opacity-30 [animation:premium-grid-drift_22s_linear_infinite]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(18,6,50,0.28)_42%,rgba(2,0,10,0.88)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(18,6,50,0.26)_42%,rgba(7,1,23,0.82)_100%)]" />
     </div>
   );
 }

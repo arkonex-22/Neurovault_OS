@@ -473,7 +473,7 @@ export default function NoteDetailPage() {
 
       {deleteOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070117]/68 px-4 pt-24 backdrop-blur-md"
           onClick={() => setDeleteOpen(false)}
         >
           <div

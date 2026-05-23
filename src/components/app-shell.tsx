@@ -89,7 +89,7 @@ export default function AppShell({ children }: AppShellProps) {
       <AmbientBackground />
 
       <div className="relative z-10 flex min-h-screen">
-        <aside className="premium-perspective hidden w-72 shrink-0 flex-col border-r border-white/10 bg-[#02000A]/52 p-6 backdrop-blur-2xl md:flex">
+        <aside className="premium-perspective hidden w-72 shrink-0 flex-col border-r border-white/10 bg-[#070117]/48 p-6 backdrop-blur-2xl md:flex">
           <Link href="/dashboard" className="premium-surface group block overflow-hidden rounded-3xl border border-white/10 bg-[#120632]/50 p-5 transition hover:-translate-y-0.5 hover:bg-[#532D84]/18">
             <div className="relative z-10 flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-200 shadow-[0_0_34px_rgba(83,45,132,0.28)] transition group-hover:scale-105">
@@ -161,7 +161,7 @@ export default function AppShell({ children }: AppShellProps) {
         </aside>
 
         <section className="relative min-w-0 flex-1 overflow-y-auto bg-[#532D84]/10 px-5 py-5 pb-28 backdrop-blur-sm sm:px-6 md:px-8 md:py-8">
-          <header className="sticky top-0 z-30 -mx-5 border-b border-white/0 bg-[#02000A]/62 px-5 pb-4 pt-1 backdrop-blur-2xl sm:-mx-6 sm:px-6 md:-mx-8 md:px-8">
+          <header className="sticky top-0 z-30 -mx-5 border-b border-white/0 bg-[#070117]/58 px-5 pb-4 pt-1 backdrop-blur-2xl sm:-mx-6 sm:px-6 md:-mx-8 md:px-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-[0.24em] text-violet-200/70">
@@ -211,7 +211,7 @@ export default function AppShell({ children }: AppShellProps) {
         </section>
       </div>
 
-      <nav className="fixed inset-x-4 bottom-4 z-40 rounded-3xl border border-white/10 bg-[#02000A]/86 p-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl md:hidden">
+      <nav className="fixed inset-x-4 bottom-4 z-40 rounded-3xl border border-white/10 bg-[#070117]/82 p-2 shadow-[0_18px_60px_rgba(0,0,0,0.42)] backdrop-blur-2xl md:hidden">
         <div className="grid grid-cols-5 gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;

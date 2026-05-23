@@ -49,8 +49,8 @@ function SignInContent() {
   };
 
   return (
-    <div className="grid w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#02000A]/58 shadow-[0_34px_120px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:min-h-[720px] lg:grid-cols-[1.06fr_0.94fr]">
-      <section className="relative hidden overflow-hidden border-r border-white/10 bg-[#02000A] p-8 lg:block">
+    <div className="grid w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#070117]/56 shadow-[0_34px_120px_rgba(0,0,0,0.52)] backdrop-blur-2xl lg:min-h-[720px] lg:grid-cols-[1.06fr_0.94fr]">
+      <section className="relative hidden overflow-hidden border-r border-white/10 bg-[#070117] p-8 lg:block">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_38%_38%,rgba(83,45,132,0.24),transparent_30%),radial-gradient(circle_at_52%_46%,rgba(46,22,91,0.42),transparent_38%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(175,119,213,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(175,119,213,0.014)_1px,transparent_1px)] bg-[size:42px_42px] opacity-30" />
         <div className="auth-scanline absolute left-0 top-0 h-32 w-full" />
@@ -121,7 +121,7 @@ function SignInContent() {
         </motion.div>
 
         <div className="auth-terrain absolute inset-x-0 bottom-0 h-[46%] opacity-38 blur-[0.2px] [animation:auth-wave_8s_ease-in-out_infinite]" />
-        <div className="absolute bottom-0 left-0 right-0 h-52 bg-gradient-to-t from-[#02000A] via-[#02000A]/72 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-52 bg-gradient-to-t from-[#070117] via-[#070117]/68 to-transparent" />
 
         <div className="relative z-10 flex h-full flex-col justify-end">
           <motion.div
@@ -147,7 +147,7 @@ function SignInContent() {
       <section className="relative flex items-center justify-center overflow-hidden p-6 sm:p-8 lg:p-12">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_22%,rgba(83,45,132,0.24),transparent_34%),radial-gradient(circle_at_30%_88%,rgba(46,22,91,0.30),transparent_30%)]" />
 
-        <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-[#AF77D5]/14 bg-[#02000A]/72 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55),0_0_70px_rgba(83,45,132,0.16)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_100px_rgba(0,0,0,0.6),0_0_90px_rgba(83,45,132,0.22)] sm:p-8">
+        <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-[#AF77D5]/14 bg-[#070117]/68 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.52),0_0_70px_rgba(83,45,132,0.16)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_100px_rgba(0,0,0,0.56),0_0_90px_rgba(83,45,132,0.22)] sm:p-8">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(126,78,172,0.18),transparent_34%),radial-gradient(circle_at_90%_12%,rgba(83,45,132,0.24),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.055),transparent_34%)]" />
           <div className="pointer-events-none absolute -right-20 -top-24 h-60 w-60 rounded-full bg-[#532D84]/24 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-8 h-52 w-52 rounded-full bg-[#532D84]/16 blur-3xl" />
@@ -185,7 +185,7 @@ function SignInContent() {
             <form onSubmit={submit} className="mt-7 space-y-4">
               <label className="block">
                 <span className="text-sm text-white/50">Email Address</span>
-                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-[#120632]/58 px-4 transition focus-within:border-violet-300/40 focus-within:bg-[#02000A]/58">
+                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-[#120632]/58 px-4 transition focus-within:border-violet-300/40 focus-within:bg-[#070117]/56">
                   <Mail size={16} className="text-white/35" />
                   <input
                     type="email"
@@ -203,7 +203,7 @@ function SignInContent() {
                   Password
                   <span className="text-xs text-violet-200/70">Secure vault access</span>
                 </span>
-                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-[#120632]/58 px-4 transition focus-within:border-violet-300/40 focus-within:bg-[#02000A]/58">
+                <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-white/10 bg-[#120632]/58 px-4 transition focus-within:border-violet-300/40 focus-within:bg-[#070117]/56">
                   <Lock size={16} className="text-white/35" />
                   <input
                     type="password"

@@ -68,7 +68,7 @@ export default function SignUpPage() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Your name"
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#02000A]/58"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#070117]/56"
             required
           />
         </label>
@@ -80,7 +80,7 @@ export default function SignUpPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#02000A]/58"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#070117]/56"
             required
           />
         </label>
@@ -93,7 +93,7 @@ export default function SignUpPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Minimum 8 characters"
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#02000A]/58"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#070117]/56"
             required
           />
         </label>

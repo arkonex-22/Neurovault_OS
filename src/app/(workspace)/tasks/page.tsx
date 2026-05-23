@@ -461,7 +461,7 @@ export default function TasksPage() {
 
       {dialogMode && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070117]/68 px-4 pt-20 backdrop-blur-md"
           onClick={closeDialog}
         >
           <div
@@ -580,7 +580,7 @@ export default function TasksPage() {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070117]/68 px-4 pt-24 backdrop-blur-md"
           onClick={() => setDeleteTarget(null)}
         >
           <div

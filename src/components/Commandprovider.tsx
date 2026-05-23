@@ -144,11 +144,11 @@ export default function CommandProvider({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-24 backdrop-blur-md sm:pt-32"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070117]/68 px-4 pt-24 backdrop-blur-md sm:pt-32"
           onClick={() => setCommandOpen(false)}
         >
           <div
-            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/10 bg-[#02000A]/92 shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
+            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/10 bg-[#070117]/90 shadow-[0_24px_80px_rgba(0,0,0,0.42)]"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5 text-white/60">
