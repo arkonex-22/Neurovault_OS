@@ -66,7 +66,7 @@ The app currently includes auth and data routes:
 - `GET/POST /api/auth/[...nextauth]`
 - `POST /api/auth/signup`
 
-- `POST /api/assistant`
+- `GET/POST/DELETE /api/assistant`
 - `GET /api/notes`
 - `POST /api/notes`
 - `PATCH /api/notes/:id`

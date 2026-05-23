@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bot,
@@ -36,6 +36,11 @@ const suggestions = [
   "Create a study plan for DBMS",
   "Find gaps in my operating systems revision",
 ];
+const welcomeMessage: Message = {
+  id: "welcome",
+  role: "assistant",
+  content: "What would you like to study, summarize, or organize today?",
+};
 
 function normalize(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -133,12 +138,9 @@ export default function AssistantPage() {
   const [taskCreatingId, setTaskCreatingId] = useState<string | null>(null);
   const [noteStatus, setNoteStatus] = useState<{ title: string; id: string } | null>(null);
   const [noteCreatingId, setNoteCreatingId] = useState<string | null>(null);
+  const streamBufferRef = useRef("");
   const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      content: "What would you like to study, summarize, or organize today?",
-    },
+    welcomeMessage,
   ]);
 
   useEffect(() => {
@@ -157,9 +159,9 @@ export default function AssistantPage() {
           throw new Error("Could not load assistant history");
         }
 
-        const body = (await response.json()) as { messages: ApiMessage[] };
+      const body = (await response.json()) as { messages: ApiMessage[] };
 
-        if (body.messages.length > 0) {
+      if (body.messages.length > 0) {
           setMessages(
             body.messages.map((message) => ({
               id: message._id,
@@ -169,6 +171,8 @@ export default function AssistantPage() {
             })),
           );
           setAiMode(body.messages[body.messages.length - 1]?.mode ?? "local");
+        } else {
+          setMessages([welcomeMessage]);
         }
       } catch {
         setError("Assistant history is unavailable. New messages will still work locally.");
@@ -228,22 +232,52 @@ export default function AssistantPage() {
         throw new Error(typeof body.error === "string" ? body.error : "AI request failed");
       }
 
-      const body = (await response.json()) as {
-        content: string | null;
-        mode: "ai" | "ollama" | "local";
-      };
-      const answer = body.content ?? createWorkspaceAnswer(prompt, notes, tasks);
+      const mode = (response.headers.get("X-AI-Mode") as "ai" | "ollama" | "local" | null) ?? "local";
+      const assistantId = `assistant-${messages.length}-${prompt.replace(/[^a-z0-9]+/gi, "-").slice(0, 32)}`;
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+      streamBufferRef.current = "";
 
-      setAiMode(body.mode);
+      setAiMode(mode);
       setMessages((current) => [
         ...current,
         {
-          id: `assistant-${Date.now()}`,
+          id: assistantId,
           role: "assistant",
-          content: answer,
-          mode: body.mode,
+          content: "",
+          mode,
         },
       ]);
+
+      if (!reader) {
+        throw new Error("AI response stream unavailable");
+      }
+
+      while (true) {
+        const { done, value } = await reader.read();
+
+        if (done) {
+          break;
+        }
+
+        const chunk = decoder.decode(value, { stream: true });
+        streamBufferRef.current = `${streamBufferRef.current}${chunk}`;
+
+        setMessages((current) =>
+          current.map((message) =>
+            message.id === assistantId
+              ? {
+                  ...message,
+                  content: streamBufferRef.current,
+                }
+              : message,
+          ),
+        );
+      }
+
+      if (!streamBufferRef.current.trim()) {
+        throw new Error("AI returned an empty response");
+      }
     } catch (requestError) {
       const answer = createWorkspaceAnswer(prompt, notes, tasks);
 
@@ -264,6 +298,22 @@ export default function AssistantPage() {
       ]);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const clearChat = async () => {
+    setError(null);
+    setTaskStatus(null);
+    setNoteStatus(null);
+    setMessages([welcomeMessage]);
+    setAiMode("local");
+
+    try {
+      await fetch("/api/assistant", {
+        method: "DELETE",
+      });
+    } catch {
+      setError("Could not clear saved chat history.");
     }
   };
 
@@ -373,15 +423,24 @@ export default function AssistantPage() {
         </div>
 
         <div className="flex min-h-[620px] flex-col rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
-          <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-300">
-              <Bot size={22} />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-300">
+                <Bot size={22} />
+              </div>
+
+              <div>
+                <p className="text-sm text-white/45">Conversation</p>
+                <h2 className="mt-1 text-2xl font-semibold text-white">Workspace Chat</h2>
+              </div>
             </div>
 
-            <div>
-              <p className="text-sm text-white/45">Conversation</p>
-              <h2 className="mt-1 text-2xl font-semibold text-white">Workspace Chat</h2>
-            </div>
+            <button
+              onClick={() => void clearChat()}
+              className="inline-flex h-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-xs font-medium text-white/60 transition hover:bg-white/[0.06] hover:text-white"
+            >
+              New Chat
+            </button>
           </div>
 
           <div className="mt-7 flex-1 space-y-4 overflow-y-auto pr-1">
@@ -396,7 +455,8 @@ export default function AssistantPage() {
               const canCreateTask =
                 message.role === "assistant" &&
                 message.id !== "welcome" &&
-                message.content.trim().length > 0;
+                message.content.trim().length > 0 &&
+                !loading;
 
               return (
                 <div

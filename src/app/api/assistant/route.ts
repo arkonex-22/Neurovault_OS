@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { generateAssistantResponse } from "@/lib/ai";
+import { generateAssistantResponseStream } from "@/lib/ai";
 import { serializeDocument } from "@/lib/db-types";
 import {
   assistantMessagesCollection,
@@ -13,6 +13,7 @@ import { getRequestUserId } from "@/lib/request-user";
 const assistantSchema = z.object({
   prompt: z.string().trim().min(1).max(4000),
 });
+const maxContextItems = 8;
 
 function formatUpdated(value?: string) {
   if (!value) {
@@ -31,6 +32,42 @@ function formatUpdated(value?: string) {
   });
 }
 
+function tokenize(value: string) {
+  return new Set(
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .split(" ")
+      .filter((token) => token.length > 2),
+  );
+}
+
+function rankByPrompt<T>(items: T[], prompt: string, getText: (item: T) => string) {
+  const tokens = tokenize(prompt);
+
+  if (tokens.size === 0) {
+    return items.slice(0, maxContextItems);
+  }
+
+  return items
+    .map((item) => {
+      const searchable = getText(item).toLowerCase();
+      let score = 0;
+
+      for (const token of tokens) {
+        if (searchable.includes(token)) {
+          score += 1;
+        }
+      }
+
+      return { item, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ item }) => item)
+    .slice(0, maxContextItems);
+}
+
 export async function GET() {
   const userId = await getRequestUserId();
   const collection = await assistantMessagesCollection();
@@ -43,6 +80,15 @@ export async function GET() {
   return NextResponse.json({
     messages: messages.map(serializeDocument),
   });
+}
+
+export async function DELETE() {
+  const userId = await getRequestUserId();
+  const collection = await assistantMessagesCollection();
+
+  await collection.deleteMany({ userId });
+
+  return NextResponse.json({ ok: true });
 }
 
 export async function POST(request: Request) {
@@ -73,36 +119,81 @@ export async function POST(request: Request) {
     due: task.due,
     status: task.status,
   }));
+  const contextNotes =
+    rankByPrompt(
+      serializedNotes,
+      payload.prompt,
+      (note) => `${note.title} ${note.category} ${note.excerpt} ${note.content} ${note.summary}`,
+    ) || serializedNotes.slice(0, maxContextItems);
+  const contextTasks =
+    rankByPrompt(
+      serializedTasks,
+      payload.prompt,
+      (task) => `${task.title} ${task.context} ${task.due} ${task.status}`,
+    ) || serializedTasks.slice(0, maxContextItems);
 
   try {
-    const response = await generateAssistantResponse({
+    const response = await generateAssistantResponseStream({
       prompt: payload.prompt,
-      notes: serializedNotes,
-      tasks: serializedTasks,
+      notes: contextNotes.length > 0 ? contextNotes : serializedNotes.slice(0, maxContextItems),
+      tasks: contextTasks.length > 0 ? contextTasks : serializedTasks.slice(0, maxContextItems),
     });
-    const now = new Date();
+    const encoder = new TextEncoder();
+    const reader = response.stream.getReader();
     const collection = await assistantMessagesCollection();
 
-    await collection.insertMany([
-      {
-        userId,
-        role: "user",
-        content: payload.prompt,
-        mode: response.mode,
-        createdAt: now,
-        updatedAt: now,
-      },
-      {
-        userId,
-        role: "assistant",
-        content: response.content ?? "",
-        mode: response.mode,
-        createdAt: new Date(now.getTime() + 1),
-        updatedAt: new Date(now.getTime() + 1),
-      },
-    ]);
+    let fullContent = "";
 
-    return NextResponse.json(response);
+    return new Response(
+      new ReadableStream({
+        async start(controller) {
+          try {
+            while (true) {
+              const { done, value } = await reader.read();
+
+              if (done) {
+                break;
+              }
+
+              fullContent += value;
+              controller.enqueue(encoder.encode(value));
+            }
+
+            const now = new Date();
+
+            await collection.insertMany([
+              {
+                userId,
+                role: "user",
+                content: payload.prompt,
+                mode: response.mode,
+                createdAt: now,
+                updatedAt: now,
+              },
+              {
+                userId,
+                role: "assistant",
+                content: fullContent,
+                mode: response.mode,
+                createdAt: new Date(now.getTime() + 1),
+                updatedAt: new Date(now.getTime() + 1),
+              },
+            ]);
+
+            controller.close();
+          } catch (streamError) {
+            controller.error(streamError);
+          }
+        },
+      }),
+      {
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-AI-Mode": response.mode,
+        },
+      },
+    );
   } catch (error) {
     return NextResponse.json(
       {
