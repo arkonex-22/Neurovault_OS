@@ -42,7 +42,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="premium-surface w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8">
+    <div className="premium-surface w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#532D84]/16 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8">
       <div className="relative z-10 flex items-center gap-3">
         <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-200">
           <Brain size={22} />
@@ -54,7 +54,7 @@ export default function SignUpPage() {
         </div>
       </div>
 
-      <div className="relative z-10 mt-7 grid gap-3 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 text-sm text-white/55">
+      <div className="relative z-10 mt-7 grid gap-3 rounded-2xl border border-white/10 bg-[#120632]/48 p-4 text-sm text-white/55">
         <div className="flex items-center gap-2">
           <CheckCircle2 size={15} className="text-emerald-300" />
           Free local AI support works with Ollama when enabled.
@@ -68,7 +68,7 @@ export default function SignUpPage() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Your name"
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#120632]/55"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#02000A]/58"
             required
           />
         </label>
@@ -80,7 +80,7 @@ export default function SignUpPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#120632]/55"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#02000A]/58"
             required
           />
         </label>
@@ -93,7 +93,7 @@ export default function SignUpPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Minimum 8 characters"
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#2E165B]/30 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#120632]/55"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/48 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-[#02000A]/58"
             required
           />
         </label>
@@ -102,7 +102,7 @@ export default function SignUpPage() {
 
         <button
           disabled={loading}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] text-sm font-medium text-[#02000A] transition hover:opacity-90 disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-50"
         >
           {loading && <Loader2 size={16} className="animate-spin" />}
           Create account

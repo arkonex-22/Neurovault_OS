@@ -26,7 +26,7 @@ type ScheduleGroup = "overdue" | "today" | "upcoming" | "later" | "completed";
 const priorityStyles: Record<TaskPriority, string> = {
   high: "border-red-400/20 bg-red-400/10 text-red-200",
   medium: "border-amber-400/20 bg-amber-400/10 text-amber-200",
-  low: "border-[#E2A8FE]/20 bg-[#E2A8FE]/10 text-[#E2A8FE]",
+  low: "border-[#AF77D5]/18 bg-[#532D84]/16 text-[#AF77D5]",
 };
 
 function toDateInputValue(due: string) {
@@ -270,7 +270,7 @@ export default function TasksPage() {
   return (
     <>
       <div className="mx-auto w-full max-w-7xl space-y-10 pb-10">
-        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
+        <section className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="flex w-fit items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
@@ -289,7 +289,7 @@ export default function TasksPage() {
 
             <button
               onClick={openCreateDialog}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-5 text-sm font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
             >
               <Plus size={17} />
               New Task
@@ -301,7 +301,7 @@ export default function TasksPage() {
           {lanes.map((lane) => (
             <div
               key={lane.label}
-              className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-7"
+              className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-xl sm:p-7"
             >
               <p className="text-sm text-white/45">{lane.label}</p>
               <p className="mt-5 text-4xl font-bold tracking-tight text-white">{lane.value}</p>
@@ -310,7 +310,7 @@ export default function TasksPage() {
           ))}
         </section>
 
-        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-7">
+        <section className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-xl sm:p-7">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <p className="text-sm text-white/45">Current queue</p>
@@ -324,7 +324,7 @@ export default function TasksPage() {
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search tasks..."
-                  className="h-10 w-full rounded-2xl border border-white/10 bg-white/[0.03] pl-10 pr-4 text-xs font-medium text-white outline-none placeholder:text-white/30"
+                  className="h-10 w-full rounded-2xl border border-white/10 bg-[#120632]/44 pl-10 pr-4 text-xs font-medium text-white outline-none placeholder:text-white/30"
                   aria-label="Search tasks"
                 />
               </label>
@@ -337,7 +337,7 @@ export default function TasksPage() {
                   className={`h-10 rounded-2xl border px-4 text-xs font-medium capitalize transition ${
                     filter === item
                       ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-                      : "border-white/10 bg-white/[0.03] text-white/55 hover:bg-white/[0.06] hover:text-white"
+                      : "border-white/10 bg-[#120632]/44 text-white/55 hover:bg-[#532D84]/22 hover:text-white"
                   }`}
                 >
                   {item}
@@ -359,7 +359,7 @@ export default function TasksPage() {
                 <button
                   onClick={() => void clearCompletedTasks()}
                   disabled={completedTasks.length === 0}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-xs font-medium text-white/60 transition hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-xs font-medium text-white/60 transition hover:bg-[#532D84]/22 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <ListChecks size={15} />
                   Clear done
@@ -388,7 +388,7 @@ export default function TasksPage() {
                     {group.tasks.map((task) => (
                       <div
                         key={task.id}
-                        className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-[#2E165B]/30 p-4 transition hover:border-emerald-400/20 hover:bg-white/[0.04] sm:p-5 md:flex-row md:items-start md:justify-between"
+                        className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-[#120632]/48 p-4 transition hover:border-emerald-400/20 hover:bg-[#532D84]/16 sm:p-5 md:flex-row md:items-start md:justify-between"
                       >
                         <button
                           onClick={() => toggleTask(task.id)}
@@ -429,7 +429,7 @@ export default function TasksPage() {
 
                           <button
                             onClick={() => openEditDialog(task)}
-                            className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-xs text-white/60 transition hover:bg-white/[0.06] hover:text-white"
+                            className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/10 bg-[#120632]/44 px-3 text-xs text-white/60 transition hover:bg-[#532D84]/22 hover:text-white"
                           >
                             <Edit3 size={14} />
                             Edit
@@ -461,7 +461,7 @@ export default function TasksPage() {
 
       {dialogMode && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-20 backdrop-blur-md"
           onClick={closeDialog}
         >
           <div
@@ -480,7 +480,7 @@ export default function TasksPage() {
 
               <button
                 onClick={closeDialog}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-2 text-white/60 transition hover:bg-white/[0.06] hover:text-white"
+                className="rounded-2xl border border-white/10 bg-[#120632]/44 p-2 text-white/60 transition hover:bg-[#532D84]/22 hover:text-white"
                 aria-label="Close task dialog"
               >
                 <X size={18} />
@@ -494,7 +494,7 @@ export default function TasksPage() {
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="e.g. Revise graph algorithms"
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none placeholder:text-white/30"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white outline-none placeholder:text-white/30"
                 />
               </label>
 
@@ -504,7 +504,7 @@ export default function TasksPage() {
                   value={context}
                   onChange={(event) => setContext(event.target.value)}
                   placeholder="Computer Science"
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none placeholder:text-white/30"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white outline-none placeholder:text-white/30"
                 />
               </label>
 
@@ -515,7 +515,7 @@ export default function TasksPage() {
                     value={due}
                     onChange={(event) => setDue(event.target.value)}
                     placeholder="Today"
-                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none placeholder:text-white/30"
+                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white outline-none placeholder:text-white/30"
                   />
                 </label>
 
@@ -525,7 +525,7 @@ export default function TasksPage() {
                     type="date"
                     value={dateDue}
                     onChange={(event) => setDateDue(event.target.value)}
-                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none"
+                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white outline-none"
                   />
                 </label>
               </div>
@@ -561,7 +561,7 @@ export default function TasksPage() {
             <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 onClick={closeDialog}
-                className="h-12 rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
+                className="h-12 rounded-2xl border border-white/10 bg-[#120632]/44 px-5 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
               >
                 Cancel
               </button>
@@ -569,7 +569,7 @@ export default function TasksPage() {
               <button
                 onClick={() => void submitTask()}
                 disabled={!title.trim()}
-                className="h-12 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="h-12 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-5 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {dialogMode === "edit" ? "Save Task" : "Create Task"}
               </button>
@@ -580,7 +580,7 @@ export default function TasksPage() {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-24 backdrop-blur-md"
           onClick={() => setDeleteTarget(null)}
         >
           <div
@@ -595,14 +595,14 @@ export default function TasksPage() {
             <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 onClick={() => setDeleteTarget(null)}
-                className="h-12 rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
+                className="h-12 rounded-2xl border border-white/10 bg-[#120632]/44 px-5 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
               >
                 Cancel
               </button>
 
               <button
                 onClick={() => void confirmDelete()}
-                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90"
+                className="h-12 rounded-2xl bg-red-300 px-5 text-sm font-medium text-white transition hover:opacity-90"
               >
                 Delete Task
               </button>

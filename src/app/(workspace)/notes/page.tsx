@@ -128,7 +128,7 @@ function NotesContent() {
   return (
     <>
       <div className="mx-auto w-full max-w-7xl space-y-10 pb-10">
-        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
+        <section className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="flex w-fit items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-medium text-violet-200">
@@ -147,7 +147,7 @@ function NotesContent() {
 
             <button
               onClick={() => setCreateOpen(true)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-5 text-sm font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:opacity-90"
             >
               <Plus size={17} />
               New Note
@@ -162,7 +162,7 @@ function NotesContent() {
             return (
               <div
                 key={stat.label}
-                className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-7"
+                className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-xl sm:p-7"
               >
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-sm text-white/45">{stat.label}</p>
@@ -175,7 +175,7 @@ function NotesContent() {
           })}
         </section>
 
-        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-7">
+        <section className="rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-xl sm:p-7">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <p className="text-sm text-white/45">Library</p>
@@ -189,7 +189,7 @@ function NotesContent() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search title, content, summary..."
-                  className="h-10 w-full rounded-2xl border border-white/10 bg-white/[0.03] pl-10 pr-4 text-xs font-medium text-white outline-none placeholder:text-white/30"
+                  className="h-10 w-full rounded-2xl border border-white/10 bg-[#120632]/44 pl-10 pr-4 text-xs font-medium text-white outline-none placeholder:text-white/30"
                 />
               </label>
 
@@ -199,7 +199,7 @@ function NotesContent() {
                   className={`inline-flex h-10 items-center gap-2 rounded-2xl border px-4 text-xs font-medium transition ${
                     pinnedOnly
                       ? "border-violet-400/30 bg-violet-400/10 text-violet-200"
-                      : "border-white/10 bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white"
+                      : "border-white/10 bg-[#120632]/44 text-white/60 hover:bg-[#532D84]/22 hover:text-white"
                   }`}
                 >
                   <Pin size={14} />
@@ -231,7 +231,7 @@ function NotesContent() {
                   className={`whitespace-nowrap rounded-2xl border px-4 py-2 text-sm transition-all duration-300 ${
                     isActive
                       ? "border-violet-500/30 bg-violet-500/10 text-violet-200"
-                      : "border-white/10 bg-white/[0.03] text-white/70 hover:bg-white/[0.06] hover:text-white"
+                      : "border-white/10 bg-[#120632]/44 text-white/70 hover:bg-[#532D84]/22 hover:text-white"
                   }`}
                 >
                   {category}
@@ -247,14 +247,14 @@ function NotesContent() {
               <Link
                 href={`/notes/${note.id}`}
                 key={note.id}
-                className="group relative block min-h-72 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/20 hover:bg-white/[0.05] sm:p-7"
+                className="group relative block min-h-72 overflow-hidden rounded-3xl border border-white/10 bg-[#120632]/44 p-6 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/20 hover:bg-[#532D84]/16 sm:p-7"
               >
                 <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                   <div className="absolute -top-10 right-0 h-32 w-32 rounded-full bg-violet-500/10 blur-3xl" />
                 </div>
 
                 <div className="relative flex items-start justify-between gap-4">
-                  <div className="max-w-full truncate rounded-2xl border border-white/10 bg-[#2E165B]/30 px-3 py-1 text-xs text-violet-300">
+                  <div className="max-w-full truncate rounded-2xl border border-white/10 bg-[#120632]/48 px-3 py-1 text-xs text-violet-300">
                     {note.category}
                   </div>
 
@@ -282,7 +282,7 @@ function NotesContent() {
             ))}
           </section>
         ) : (
-          <section className="rounded-3xl border border-dashed border-white/10 bg-white/[0.02] p-10 text-center">
+          <section className="rounded-3xl border border-dashed border-white/10 bg-[#120632]/34 p-10 text-center">
             <SlidersHorizontal size={24} className="mx-auto text-white/35" />
             <p className="mt-4 text-sm font-medium text-white">No notes match this view</p>
             <p className="mt-2 text-sm text-white/40">Clear a filter or create a new note to keep building the vault.</p>
@@ -292,7 +292,7 @@ function NotesContent() {
 
       {createOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#120632]/75 px-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#02000A]/72 px-4 pt-20 backdrop-blur-md"
           onClick={() => setCreateOpen(false)}
         >
           <div
@@ -307,7 +307,7 @@ function NotesContent() {
 
               <button
                 onClick={() => setCreateOpen(false)}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-2 text-white/60 transition hover:bg-white/[0.06] hover:text-white"
+                className="rounded-2xl border border-white/10 bg-[#120632]/44 p-2 text-white/60 transition hover:bg-[#532D84]/22 hover:text-white"
                 aria-label="Close create note dialog"
               >
                 <X size={18} />
@@ -321,7 +321,7 @@ function NotesContent() {
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="e.g. Graph Algorithms Revision"
-                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none placeholder:text-white/30"
+                  className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white outline-none placeholder:text-white/30"
                 />
               </label>
 
@@ -332,7 +332,7 @@ function NotesContent() {
                     value={category}
                     onChange={(event) => setCategory(event.target.value)}
                     placeholder="AI/ML"
-                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none placeholder:text-white/30"
+                    className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#120632]/44 px-4 text-sm text-white outline-none placeholder:text-white/30"
                   />
                 </label>
 
@@ -341,7 +341,7 @@ function NotesContent() {
                   className={`h-12 rounded-2xl border px-5 text-sm transition ${
                     pinned
                       ? "border-violet-400/30 bg-violet-400/10 text-violet-200"
-                      : "border-white/10 bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white"
+                      : "border-white/10 bg-[#120632]/44 text-white/60 hover:bg-[#532D84]/22 hover:text-white"
                   }`}
                 >
                   {pinned ? "Pinned" : "Pin note"}
@@ -355,7 +355,7 @@ function NotesContent() {
                   onChange={(event) => setContent(event.target.value)}
                   placeholder="Write the first version of your note..."
                   rows={8}
-                  className="mt-2 w-full resize-none rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-7 text-white outline-none placeholder:text-white/30"
+                  className="mt-2 w-full resize-none rounded-2xl border border-white/10 bg-[#120632]/44 px-4 py-3 text-sm leading-7 text-white outline-none placeholder:text-white/30"
                 />
               </label>
             </div>
@@ -363,7 +363,7 @@ function NotesContent() {
             <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 onClick={() => setCreateOpen(false)}
-                className="h-12 rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-sm text-white/70 transition hover:bg-white/[0.06] hover:text-white"
+                className="h-12 rounded-2xl border border-white/10 bg-[#120632]/44 px-5 text-sm text-white/70 transition hover:bg-[#532D84]/22 hover:text-white"
               >
                 Cancel
               </button>
@@ -371,7 +371,7 @@ function NotesContent() {
               <button
                 onClick={() => void createNote()}
                 disabled={!title.trim()}
-                className="h-12 rounded-2xl bg-[#E2A8FE] px-5 text-sm font-medium text-[#02000A] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="h-12 rounded-2xl bg-gradient-to-r from-[#2E165B] via-[#532D84] to-[#7E4EAC] px-5 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Create Note
               </button>
