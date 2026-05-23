@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { generateNoteSummary } from "@/lib/ai";
 import { serializeDocument } from "@/lib/db-types";
 import { notesCollection } from "@/lib/repositories";
-import { getRequestUserId } from "@/lib/request-user";
+import { getRequestUserId, isAuthRequiredError } from "@/lib/request-user";
 
 function getObjectId(id: string) {
   return ObjectId.isValid(id) ? new ObjectId(id) : null;
@@ -21,7 +21,18 @@ export async function POST(
     return NextResponse.json({ error: "Invalid note id" }, { status: 400 });
   }
 
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const collection = await notesCollection();
   const note = await collection.findOne({ _id: objectId, userId });
 

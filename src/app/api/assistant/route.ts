@@ -8,7 +8,7 @@ import {
   notesCollection,
   tasksCollection,
 } from "@/lib/repositories";
-import { getRequestUserId } from "@/lib/request-user";
+import { getRequestUserId, isAuthRequiredError } from "@/lib/request-user";
 
 const assistantSchema = z.object({
   prompt: z.string().trim().min(1).max(4000),
@@ -69,7 +69,18 @@ function rankByPrompt<T>(items: T[], prompt: string, getText: (item: T) => strin
 }
 
 export async function GET() {
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const collection = await assistantMessagesCollection();
   const messages = await collection
     .find({ userId })
@@ -83,7 +94,18 @@ export async function GET() {
 }
 
 export async function DELETE() {
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const collection = await assistantMessagesCollection();
 
   await collection.deleteMany({ userId });
@@ -93,7 +115,18 @@ export async function DELETE() {
 
 export async function POST(request: Request) {
   const payload = assistantSchema.parse(await request.json());
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const [notes, tasks] = await Promise.all([
     notesCollection().then((collection) =>
       collection.find({ userId }).sort({ pinned: -1, updatedAt: -1 }).limit(20).toArray(),
@@ -120,24 +153,24 @@ export async function POST(request: Request) {
     status: task.status,
     priority: task.priority ?? "medium",
   }));
-  const contextNotes =
-    rankByPrompt(
-      serializedNotes,
-      payload.prompt,
-      (note) => `${note.title} ${note.category} ${note.excerpt} ${note.content} ${note.summary}`,
-    ) || serializedNotes.slice(0, maxContextItems);
-  const contextTasks =
-    rankByPrompt(
-      serializedTasks,
-      payload.prompt,
-      (task) => `${task.title} ${task.context} ${task.due} ${task.status}`,
-    ) || serializedTasks.slice(0, maxContextItems);
+  const rankedNotes = rankByPrompt(
+    serializedNotes,
+    payload.prompt,
+    (note) => `${note.title} ${note.category} ${note.excerpt} ${note.content} ${note.summary}`,
+  );
+  const rankedTasks = rankByPrompt(
+    serializedTasks,
+    payload.prompt,
+    (task) => `${task.title} ${task.context} ${task.due} ${task.status}`,
+  );
+  const contextNotes = rankedNotes.length > 0 ? rankedNotes : serializedNotes.slice(0, maxContextItems);
+  const contextTasks = rankedTasks.length > 0 ? rankedTasks : serializedTasks.slice(0, maxContextItems);
 
   try {
     const response = await generateAssistantResponseStream({
       prompt: payload.prompt,
-      notes: contextNotes.length > 0 ? contextNotes : serializedNotes.slice(0, maxContextItems),
-      tasks: contextTasks.length > 0 ? contextTasks : serializedTasks.slice(0, maxContextItems),
+      notes: contextNotes,
+      tasks: contextTasks,
     });
     const encoder = new TextEncoder();
     const reader = response.stream.getReader();

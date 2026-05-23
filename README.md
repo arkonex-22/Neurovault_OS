@@ -39,6 +39,12 @@ Generate a strong auth secret before production.
 
 The assistant can use Ollama locally for free, or xAI/Grok if you add paid API credits. If the configured provider is unavailable, the app falls back to a local workspace response so the UI still works.
 
+Free production-safe fallback:
+
+```bash
+AI_PROVIDER=local
+```
+
 Free local Ollama setup:
 
 ```bash
@@ -66,6 +72,7 @@ The app currently includes auth and data routes:
 - `GET/POST /api/auth/[...nextauth]`
 - `POST /api/auth/signup`
 
+- `GET /api/health`
 - `GET/POST/DELETE /api/assistant`
 - `GET /api/notes`
 - `POST /api/notes`
@@ -77,7 +84,11 @@ The app currently includes auth and data routes:
 - `PATCH /api/tasks/:id`
 - `DELETE /api/tasks/:id`
 
-Workspace routes are protected. Notes and tasks are scoped to the signed-in user id. If no session exists in API usage, routes fall back to `demo-user` for local development compatibility.
+Workspace routes are protected. Notes and tasks are scoped to the signed-in user id. If no session exists in API usage, routes fall back to `demo-user` only during local development. Production API access requires authentication.
+
+## Deployment
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the production environment checklist, MongoDB setup notes, AI provider options, and post-deploy smoke tests.
 
 ## MongoDB Collections
 

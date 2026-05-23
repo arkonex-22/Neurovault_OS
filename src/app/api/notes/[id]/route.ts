@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { serializeDocument } from "@/lib/db-types";
 import { notesCollection } from "@/lib/repositories";
-import { getRequestUserId } from "@/lib/request-user";
+import { getRequestUserId, isAuthRequiredError } from "@/lib/request-user";
 
 const updateNoteSchema = z.object({
   title: z.string().trim().min(1).optional(),
@@ -30,7 +30,18 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid note id" }, { status: 400 });
   }
 
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const payload = updateNoteSchema.parse(await request.json());
   const collection = await notesCollection();
   const result = await collection.findOneAndUpdate(
@@ -62,7 +73,18 @@ export async function DELETE(
     return NextResponse.json({ error: "Invalid note id" }, { status: 400 });
   }
 
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const collection = await notesCollection();
   const result = await collection.deleteOne({ _id: objectId, userId });
 

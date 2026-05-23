@@ -52,6 +52,10 @@ function isMongoUnavailable(error: unknown) {
   );
 }
 
+function canUseLocalAuthFallback() {
+  return process.env.NODE_ENV !== "production";
+}
+
 export async function findAuthUserByEmail(email: string): Promise<AuthUser | null> {
   const normalizedEmail = email.toLowerCase();
 
@@ -70,7 +74,7 @@ export async function findAuthUserByEmail(email: string): Promise<AuthUser | nul
       passwordHash: user.passwordHash,
     };
   } catch (error) {
-    if (!isMongoUnavailable(error)) {
+    if (!isMongoUnavailable(error) || !canUseLocalAuthFallback()) {
       throw error;
     }
 
@@ -116,7 +120,7 @@ export async function createAuthUser(input: {
 
     return { ok: true as const, mode: "database" as const };
   } catch (error) {
-    if (!isMongoUnavailable(error)) {
+    if (!isMongoUnavailable(error) || !canUseLocalAuthFallback()) {
       throw error;
     }
 

@@ -56,6 +56,41 @@ function formatWorkspace(notes: Note[], tasks: Task[]) {
   ].join("\n\n");
 }
 
+function createLocalAssistantResponse(prompt: string, notes: Note[], tasks: Task[]) {
+  const pinnedNotes = notes.filter((note) => note.pinned).slice(0, 3);
+  const openTasks = tasks.filter((task) => task.status !== "done").slice(0, 4);
+  const noteList = (pinnedNotes.length > 0 ? pinnedNotes : notes.slice(0, 3))
+    .map((note, index) => `${index + 1}. ${note.title} (${note.category})`)
+    .join("\n");
+  const taskList = openTasks
+    .map((task, index) => `${index + 1}. ${task.title} - ${task.due}`)
+    .join("\n");
+
+  return [
+    "AI provider is not available in this environment, so I generated a local workspace response.",
+    "",
+    `Your request: ${prompt}`,
+    "",
+    noteList ? `Relevant notes:\n${noteList}` : "Relevant notes: add notes to improve workspace-aware answers.",
+    "",
+    taskList ? `Open tasks:\n${taskList}` : "Open tasks: no active tasks found.",
+    "",
+    "Next steps:",
+    "1. Review the most relevant note above.",
+    "2. Turn the next action into a task with a clear due time.",
+    "3. Re-run this with Ollama or a hosted AI provider enabled for a richer response.",
+  ].join("\n");
+}
+
+function createTextStream(content: string) {
+  return new ReadableStream<string>({
+    start(controller) {
+      controller.enqueue(content);
+      controller.close();
+    },
+  });
+}
+
 export async function generateAssistantResponse({
   prompt,
   notes,
@@ -78,8 +113,22 @@ export async function generateAssistantResponse({
     },
   ];
 
+  if (provider === "local") {
+    return {
+      mode: "local" as const,
+      content: createLocalAssistantResponse(prompt, notes, tasks),
+    };
+  }
+
   if (provider === "ollama") {
-    return generateOllamaResponse(messages);
+    try {
+      return await generateOllamaResponse(messages);
+    } catch {
+      return {
+        mode: "local" as const,
+        content: createLocalAssistantResponse(prompt, notes, tasks),
+      };
+    }
   }
 
   const apiKey = process.env.XAI_API_KEY;
@@ -91,36 +140,43 @@ export async function generateAssistantResponse({
     };
   }
 
-  const response = await fetch(`${process.env.XAI_BASE_URL ?? xaiBaseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: process.env.XAI_MODEL ?? defaultXaiModel,
-      messages,
-      temperature: 0.4,
-      max_tokens: 700,
-    }),
-  });
+  try {
+    const response = await fetch(`${process.env.XAI_BASE_URL ?? xaiBaseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: process.env.XAI_MODEL ?? defaultXaiModel,
+        messages,
+        temperature: 0.4,
+        max_tokens: 700,
+      }),
+    });
 
-  if (!response.ok) {
-    const details = await response.text().catch(() => "");
-    throw new Error(details || "AI provider request failed");
+    if (!response.ok) {
+      const details = await response.text().catch(() => "");
+      throw new Error(details || "AI provider request failed");
+    }
+
+    const data = (await response.json()) as XaiChatResponse;
+    const content = data.choices?.[0]?.message?.content?.trim();
+
+    if (!content) {
+      throw new Error("AI provider returned an empty response");
+    }
+
+    return {
+      mode: "ai" as const,
+      content,
+    };
+  } catch {
+    return {
+      mode: "local" as const,
+      content: createLocalAssistantResponse(prompt, notes, tasks),
+    };
   }
-
-  const data = (await response.json()) as XaiChatResponse;
-  const content = data.choices?.[0]?.message?.content?.trim();
-
-  if (!content) {
-    throw new Error("AI provider returned an empty response");
-  }
-
-  return {
-    mode: "ai" as const,
-    content,
-  };
 }
 
 export async function generateAssistantResponseStream({
@@ -145,11 +201,25 @@ export async function generateAssistantResponseStream({
     },
   ];
 
-  if (provider === "ollama") {
+  if (provider === "local") {
     return {
-      mode: "ollama" as const,
-      stream: await createOllamaTextStream(messages),
+      mode: "local" as const,
+      stream: createTextStream(createLocalAssistantResponse(prompt, notes, tasks)),
     };
+  }
+
+  if (provider === "ollama") {
+    try {
+      return {
+        mode: "ollama" as const,
+        stream: await createOllamaTextStream(messages),
+      };
+    } catch {
+      return {
+        mode: "local" as const,
+        stream: createTextStream(createLocalAssistantResponse(prompt, notes, tasks)),
+      };
+    }
   }
 
   const response = await generateAssistantResponse({
@@ -160,12 +230,7 @@ export async function generateAssistantResponseStream({
 
   return {
     mode: response.mode,
-    stream: new ReadableStream<string>({
-      start(controller) {
-        controller.enqueue(response.content ?? "");
-        controller.close();
-      },
-    }),
+    stream: createTextStream(response.content ?? ""),
   };
 }
 
@@ -191,8 +256,22 @@ export async function generateNoteSummary({
     },
   ];
 
+  if (provider === "local") {
+    return {
+      mode: "local" as const,
+      content: createLocalNoteSummary(content),
+    };
+  }
+
   if (provider === "ollama") {
-    return generateOllamaResponse(messages);
+    try {
+      return await generateOllamaResponse(messages);
+    } catch {
+      return {
+        mode: "local" as const,
+        content: createLocalNoteSummary(content),
+      };
+    }
   }
 
   const apiKey = process.env.XAI_API_KEY;
@@ -204,36 +283,43 @@ export async function generateNoteSummary({
     };
   }
 
-  const response = await fetch(`${process.env.XAI_BASE_URL ?? xaiBaseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: process.env.XAI_MODEL ?? defaultXaiModel,
-      messages,
-      temperature: 0.3,
-      max_tokens: 280,
-    }),
-  });
+  try {
+    const response = await fetch(`${process.env.XAI_BASE_URL ?? xaiBaseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: process.env.XAI_MODEL ?? defaultXaiModel,
+        messages,
+        temperature: 0.3,
+        max_tokens: 280,
+      }),
+    });
 
-  if (!response.ok) {
-    const details = await response.text().catch(() => "");
-    throw new Error(details || "AI provider request failed");
+    if (!response.ok) {
+      const details = await response.text().catch(() => "");
+      throw new Error(details || "AI provider request failed");
+    }
+
+    const data = (await response.json()) as XaiChatResponse;
+    const summary = data.choices?.[0]?.message?.content?.trim();
+
+    if (!summary) {
+      throw new Error("AI provider returned an empty summary");
+    }
+
+    return {
+      mode: "ai" as const,
+      content: summary,
+    };
+  } catch {
+    return {
+      mode: "local" as const,
+      content: createLocalNoteSummary(content),
+    };
   }
-
-  const data = (await response.json()) as XaiChatResponse;
-  const summary = data.choices?.[0]?.message?.content?.trim();
-
-  if (!summary) {
-    throw new Error("AI provider returned an empty summary");
-  }
-
-  return {
-    mode: "ai" as const,
-    content: summary,
-  };
 }
 
 function createLocalNoteSummary(content: string) {

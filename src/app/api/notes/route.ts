@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { serializeDocument } from "@/lib/db-types";
 import { notesCollection } from "@/lib/repositories";
-import { getRequestUserId } from "@/lib/request-user";
+import { getRequestUserId, isAuthRequiredError } from "@/lib/request-user";
 
 const noteSchema = z.object({
   title: z.string().trim().min(1),
@@ -23,7 +23,18 @@ function createExcerpt(content: string) {
 }
 
 export async function GET() {
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const collection = await notesCollection();
   const notes = await collection
     .find({ userId })
@@ -36,7 +47,18 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const userId = await getRequestUserId();
+  let userId: string;
+
+  try {
+    userId = await getRequestUserId();
+  } catch (error) {
+    if (isAuthRequiredError(error)) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    throw error;
+  }
+
   const payload = noteSchema.parse(await request.json());
   const now = new Date();
   const content = payload.content;
