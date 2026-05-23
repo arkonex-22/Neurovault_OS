@@ -134,6 +134,27 @@ select {
   }
 }
 
+@keyframes neuro-loader-orbit {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes neuro-loader-bar {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
 .premium-perspective {
   perspective: 1400px;
 }
@@ -206,6 +227,18 @@ select {
 .auth-scanline {
   animation: auth-scan 5.5s ease-in-out infinite;
   background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+}
+
+.neuro-loader-orbit {
+  animation: neuro-loader-orbit 1.7s linear infinite;
+}
+
+.neuro-loader-orbit-reverse {
+  animation: neuro-loader-orbit 2.4s linear infinite reverse;
+}
+
+.neuro-loader-bar {
+  animation: neuro-loader-bar 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

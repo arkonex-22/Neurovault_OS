@@ -152,4 +152,5 @@ db.assistantMessages.createIndex({ userId: 1, createdAt: 1 });
 ```bash
 npm run lint
 npm run build
+npm run validate:env
 ```

@@ -45,8 +45,15 @@ XAI_BASE_URL=https://api.x.ai/v1
 ## Pre-Deploy Commands
 
 ```bash
+npm run validate:env
 npm run lint
 npm run build
+```
+
+Or run the combined deployment check:
+
+```bash
+npm run check:deploy
 ```
 
 ## Post-Deploy Smoke Tests
