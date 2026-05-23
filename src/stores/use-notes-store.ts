@@ -7,6 +7,7 @@ import {
   createNote,
   deleteNote,
   fetchNotes,
+  summarizeNote,
   updateNote,
   type NoteInput,
 } from "@/lib/api-client";
@@ -21,6 +22,7 @@ type NotesState = {
   loadNotes: () => Promise<void>;
   addNote: (input: NoteInput) => Promise<string>;
   updateNote: (id: string, input: Partial<NoteInput> & { pinned?: boolean }) => Promise<void>;
+  summarizeNote: (id: string) => Promise<"ai" | "ollama" | "local">;
   deleteNote: (id: string) => Promise<void>;
   togglePinned: (id: string) => void;
   setHasHydrated: (hasHydrated: boolean) => void;
@@ -176,6 +178,50 @@ export const useNotesStore = create<NotesState>()(
             syncMode: "local",
             syncError: error instanceof Error ? error.message : "Database unavailable",
           });
+        }
+      },
+      summarizeNote: async (id) => {
+        const originalNote = get().notes.find((note) => note.id === id);
+
+        if (originalNote) {
+          set((state) => ({
+            notes: state.notes.map((note) =>
+              note.id === id
+                ? {
+                    ...note,
+                    summary: "Generating a fresh AI summary...",
+                    updated: "Just now",
+                  }
+                : note,
+            ),
+          }));
+        }
+
+        try {
+          const result = await summarizeNote(id);
+
+          set((state) => ({
+            notes: state.notes.map((note) =>
+              note.id === id ? result.note : note,
+            ),
+            syncMode: "database",
+            syncError: null,
+          }));
+
+          return result.mode;
+        } catch (error) {
+          if (originalNote) {
+            set((state) => ({
+              notes: state.notes.map((note) => (note.id === id ? originalNote : note)),
+            }));
+          }
+
+          set({
+            syncMode: "local",
+            syncError: error instanceof Error ? error.message : "AI summary unavailable",
+          });
+
+          throw error;
         }
       },
       deleteNote: async (id) => {

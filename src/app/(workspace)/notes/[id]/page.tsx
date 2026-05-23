@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, Clock3, Edit3, Pin, Save, Sparkles, Tag, Trash2, X } from "lucide-react";
+import { ArrowLeft, Clock3, Edit3, Loader2, Pin, Save, Sparkles, Tag, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 
@@ -16,6 +16,7 @@ export default function NoteDetailPage() {
   const hasHydrated = useNotesStore((state) => state.hasHydrated);
   const loadNotes = useNotesStore((state) => state.loadNotes);
   const updateNote = useNotesStore((state) => state.updateNote);
+  const summarizeNote = useNotesStore((state) => state.summarizeNote);
   const deleteNote = useNotesStore((state) => state.deleteNote);
   const togglePinned = useNotesStore((state) => state.togglePinned);
   const [editing, setEditing] = useState(false);
@@ -23,6 +24,8 @@ export default function NoteDetailPage() {
   const [category, setCategory] = useState("");
   const [content, setContent] = useState("");
   const [summary, setSummary] = useState("");
+  const [summarizing, setSummarizing] = useState(false);
+  const [summaryStatus, setSummaryStatus] = useState<string | null>(null);
 
   useEffect(() => {
     void loadNotes();
@@ -61,6 +64,24 @@ export default function NoteDetailPage() {
 
     await deleteNote(note.id);
     router.push("/notes");
+  };
+
+  const refreshSummary = async () => {
+    if (!note || summarizing) {
+      return;
+    }
+
+    setSummarizing(true);
+    setSummaryStatus(null);
+
+    try {
+      const mode = await summarizeNote(note.id);
+      setSummaryStatus(`Summary refreshed with ${mode === "ollama" ? "Ollama local AI" : mode === "ai" ? "AI" : "local fallback"}.`);
+    } catch {
+      setSummaryStatus("Could not generate an AI summary right now.");
+    } finally {
+      setSummarizing(false);
+    }
   };
 
   if (!note && !hasHydrated) {
@@ -215,11 +236,28 @@ export default function NoteDetailPage() {
         </div>
 
         <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-2xl sm:p-8">
-          <div className="flex items-center gap-2">
-            <Sparkles size={18} className="text-violet-400" />
-            <h2 className="text-xl font-semibold text-white">
-              AI Summary
-            </h2>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2">
+              <Sparkles size={18} className="text-violet-400" />
+              <h2 className="text-xl font-semibold text-white">
+                AI Summary
+              </h2>
+            </div>
+
+            {!editing && (
+              <button
+                onClick={refreshSummary}
+                disabled={summarizing}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-violet-400/20 bg-violet-400/10 px-4 text-sm text-violet-200 transition hover:bg-violet-400/15 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {summarizing ? (
+                  <Loader2 size={16} className="animate-spin" />
+                ) : (
+                  <Sparkles size={16} />
+                )}
+                AI Summarize
+              </button>
+            )}
           </div>
 
           {editing ? (
@@ -230,9 +268,17 @@ export default function NoteDetailPage() {
               className="mt-7 w-full resize-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-7 text-white outline-none"
             />
           ) : (
-            <p className="mt-7 leading-8 text-white/55">
-              {note.summary}
-            </p>
+            <>
+              <p className="mt-7 leading-8 text-white/55">
+                {note.summary}
+              </p>
+
+              {summaryStatus && (
+                <div className="mt-5 rounded-2xl border border-violet-400/20 bg-violet-400/10 p-4 text-sm text-violet-100/80">
+                  {summaryStatus}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

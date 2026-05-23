@@ -110,6 +110,20 @@ export async function updateNote(id: string, input: Partial<NoteInput>) {
   return toNote(data.note);
 }
 
+export async function summarizeNote(id: string) {
+  const data = await request<{ note: ApiNote; mode: "ai" | "ollama" | "local" }>(
+    `/api/notes/${id}/summarize`,
+    {
+      method: "POST",
+    },
+  );
+
+  return {
+    note: toNote(data.note),
+    mode: data.mode,
+  };
+}
+
 export async function deleteNote(id: string) {
   await request<{ ok: true }>(`/api/notes/${id}`, {
     method: "DELETE",

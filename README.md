@@ -71,6 +71,7 @@ The app currently includes auth and data routes:
 - `POST /api/notes`
 - `PATCH /api/notes/:id`
 - `DELETE /api/notes/:id`
+- `POST /api/notes/:id/summarize`
 - `GET /api/tasks`
 - `POST /api/tasks`
 - `PATCH /api/tasks/:id`

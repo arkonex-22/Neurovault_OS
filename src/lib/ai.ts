@@ -116,6 +116,83 @@ export async function generateAssistantResponse({
   };
 }
 
+export async function generateNoteSummary({
+  title,
+  category,
+  content,
+}: {
+  title: string;
+  category: string;
+  content: string;
+}) {
+  const provider = process.env.AI_PROVIDER ?? (process.env.XAI_API_KEY ? "xai" : "ollama");
+  const messages: AssistantMessage[] = [
+    {
+      role: "system",
+      content:
+        "You summarize study notes for NeuroVault. Return a concise, useful summary in 2-4 sentences. Focus on what the user should remember and what to review next.",
+    },
+    {
+      role: "user",
+      content: `Title: ${title}\nCategory: ${category}\nContent:\n${content}`,
+    },
+  ];
+
+  if (provider === "ollama") {
+    return generateOllamaResponse(messages);
+  }
+
+  const apiKey = process.env.XAI_API_KEY;
+
+  if (!apiKey) {
+    return {
+      mode: "local" as const,
+      content: createLocalNoteSummary(content),
+    };
+  }
+
+  const response = await fetch(`${process.env.XAI_BASE_URL ?? xaiBaseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: process.env.XAI_MODEL ?? defaultXaiModel,
+      messages,
+      temperature: 0.3,
+      max_tokens: 280,
+    }),
+  });
+
+  if (!response.ok) {
+    const details = await response.text().catch(() => "");
+    throw new Error(details || "AI provider request failed");
+  }
+
+  const data = (await response.json()) as XaiChatResponse;
+  const summary = data.choices?.[0]?.message?.content?.trim();
+
+  if (!summary) {
+    throw new Error("AI provider returned an empty summary");
+  }
+
+  return {
+    mode: "ai" as const,
+    content: summary,
+  };
+}
+
+function createLocalNoteSummary(content: string) {
+  const trimmed = content.trim();
+
+  if (!trimmed) {
+    return "No content yet. Add study material before generating a summary.";
+  }
+
+  return trimmed.length > 360 ? `${trimmed.slice(0, 357)}...` : trimmed;
+}
+
 async function generateOllamaResponse(messages: AssistantMessage[]) {
   const response = await fetch(`${process.env.OLLAMA_BASE_URL ?? ollamaBaseUrl}/api/chat`, {
     method: "POST",
