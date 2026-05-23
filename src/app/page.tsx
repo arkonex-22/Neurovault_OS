@@ -65,7 +65,7 @@ function LogoMark() {
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#050713] text-white">
+    <main className="landing-reference-font relative min-h-screen overflow-hidden bg-[#050713] text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(139,92,246,0.18),transparent_17%),radial-gradient(circle_at_82%_39%,rgba(167,139,250,0.10),transparent_24%),linear-gradient(180deg,#02040c_0%,#080617_48%,#04040d_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_66%_20%,rgba(255,255,255,0.26)_0_1px,transparent_2px),radial-gradient(circle_at_75%_9%,rgba(167,139,250,0.28)_0_1px,transparent_2px),radial-gradient(circle_at_47%_31%,rgba(255,255,255,0.34)_0_1px,transparent_2px)]" />
       <div className="absolute left-[20%] top-[8%] h-[420px] w-[620px] rounded-full border border-violet-500/10 [transform:rotate(28deg)]" />
@@ -90,15 +90,15 @@ export default function Home() {
           <div className="flex items-center gap-7">
             <Link href="/" className="flex items-center gap-4">
               <LogoMark />
-              <span className="text-[23px] font-semibold tracking-[-0.025em]">Neurovault_OS</span>
+              <span className="text-[23px] font-medium tracking-[-0.018em]">Neurovault_OS</span>
             </Link>
-            <span className="flex h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-4 text-sm font-medium text-violet-200 shadow-[0_0_18px_rgba(139,92,246,0.14)]">
+            <span className="flex h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-4 text-sm font-medium tracking-[-0.01em] text-violet-200 shadow-[0_0_18px_rgba(139,92,246,0.14)]">
               <Sparkles size={15} />
               AI-Powered
             </span>
           </div>
 
-          <nav className="hidden items-center gap-[54px] text-[16px] text-white/72 lg:flex">
+          <nav className="hidden items-center gap-[54px] text-[16px] font-normal tracking-[-0.01em] text-white/72 lg:flex">
             {navItems.map((item) => (
               <a key={item} href={`#${item.toLowerCase().replaceAll(" ", "-")}`} className="transition hover:text-white">
                 {item}
@@ -117,7 +117,7 @@ export default function Home() {
             </Link>
             <Link
               href="/signup"
-              className="flex h-[54px] items-center gap-3 rounded-2xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-8 text-[16px] font-semibold shadow-[0_18px_44px_rgba(139,92,246,0.30)] transition hover:-translate-y-0.5"
+              className="flex h-[54px] items-center gap-3 rounded-2xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-8 text-[16px] font-medium tracking-[-0.01em] shadow-[0_18px_44px_rgba(139,92,246,0.30)] transition hover:-translate-y-0.5"
             >
               Get Started
               <ArrowRight size={20} />
@@ -127,12 +127,12 @@ export default function Home() {
 
         <div className="relative grid flex-1 grid-cols-1 gap-8 lg:grid-cols-[43%_57%]">
           <div className="relative z-20 pt-[88px]">
-            <div className="mb-8 inline-flex h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-5 text-[16px] text-white shadow-[0_0_18px_rgba(139,92,246,0.12)]">
+            <div className="mb-8 inline-flex h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-5 text-[16px] font-normal tracking-[-0.01em] text-white shadow-[0_0_18px_rgba(139,92,246,0.12)]">
               <Sparkles size={16} className="text-violet-200" />
               Your AI-native Student OS
             </div>
 
-            <h1 className="max-w-[590px] text-[56px] font-extrabold leading-[1.18] tracking-[-0.04em] text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.30)] xl:text-[62px]">
+            <h1 className="max-w-[590px] text-[56px] font-bold leading-[1.18] tracking-[-0.032em] text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.30)] xl:text-[62px]">
               Study Smarter.
               <br />
               Organize Better.
@@ -142,7 +142,7 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[560px] text-[19px] leading-[1.65] text-white/56">
+            <p className="mt-6 max-w-[560px] text-[19px] font-normal leading-[1.65] tracking-[-0.012em] text-white/56">
               Neurovault_OS combines the power of AI with intelligent organization to help you capture knowledge,
               manage tasks, and stay focused.
             </p>
@@ -150,14 +150,14 @@ export default function Home() {
             <div className="mt-9 flex gap-5">
               <Link
                 href="/signup"
-                className="flex h-[58px] items-center gap-4 rounded-3xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-9 text-[17px] font-semibold shadow-[0_18px_46px_rgba(139,92,246,0.30)] transition hover:-translate-y-1"
+                className="flex h-[58px] items-center gap-4 rounded-3xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-9 text-[17px] font-medium tracking-[-0.01em] shadow-[0_18px_46px_rgba(139,92,246,0.30)] transition hover:-translate-y-1"
               >
                 Enter Your Workspace
                 <ArrowRight size={22} />
               </Link>
               <Link
                 href="/signin"
-                className="flex h-[58px] items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.025] px-8 text-[17px] font-medium text-white/86 backdrop-blur-xl transition hover:bg-white/[0.06]"
+                className="flex h-[58px] items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.025] px-8 text-[17px] font-medium tracking-[-0.01em] text-white/86 backdrop-blur-xl transition hover:bg-white/[0.06]"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#050713]">
                   <Play size={13} fill="currentColor" />
@@ -200,7 +200,7 @@ export default function Home() {
 
             <div className="relative ml-[136px] p-7 xl:ml-[142px] xl:p-8">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-[22px] font-semibold italic">Dashboard</h2>
+                <h2 className="text-[22px] font-semibold italic tracking-[-0.02em]">Dashboard</h2>
                 <div className="flex gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-white/[0.03]">
                     <RefreshCw size={15} />
@@ -215,7 +215,7 @@ export default function Home() {
                     <span>Welcome back,</span>
                     <ArrowRight size={15} className="-rotate-45" />
                   </div>
-                  <p className="mt-3 text-[20px] font-semibold">Alex</p>
+                  <p className="mt-3 text-[20px] font-medium tracking-[-0.02em]">Alex</p>
                   <p className="mt-3 text-[11px] text-white/52">Ready to continue your journey?</p>
                 </div>
 
@@ -227,7 +227,7 @@ export default function Home() {
                         <span>{card.label}</span>
                         <ArrowRight size={12} />
                       </div>
-                      <p className="mt-2 text-[26px] font-semibold xl:mt-3 xl:text-[28px]">{card.value}</p>
+                      <p className="mt-2 text-[26px] font-medium tracking-[-0.025em] xl:mt-3 xl:text-[28px]">{card.value}</p>
                       <div className="mt-2 flex items-center justify-between">
                         <span className={`text-[11px] ${card.color}`}>{card.delta}</span>
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/16 text-violet-200">
@@ -242,7 +242,7 @@ export default function Home() {
               <div className="mt-5 grid grid-cols-[1fr_1.05fr] gap-4 xl:mt-6 xl:gap-5">
                 <div className="h-[205px] rounded-2xl border border-white/10 bg-white/[0.028] p-5 xl:h-[220px]">
                   <div className="mb-5 flex items-center justify-between">
-                    <h3 className="text-[15px] font-medium">Recent Notes</h3>
+                    <h3 className="text-[15px] font-medium tracking-[-0.012em]">Recent Notes</h3>
                     <ArrowRight size={15} />
                   </div>
                   <div className="space-y-4">
@@ -264,7 +264,7 @@ export default function Home() {
                 <div className="relative h-[205px] overflow-hidden rounded-2xl border border-violet-300/18 bg-violet-600/10 p-5 xl:h-[220px]">
                   <div className="relative z-10 flex items-center justify-between">
                     <div>
-                      <h3 className="text-[15px] font-medium">AI Assistant</h3>
+                      <h3 className="text-[15px] font-medium tracking-[-0.012em]">AI Assistant</h3>
                       <p className="mt-4 text-[12px] text-white/52">How can I help you today?</p>
                     </div>
                     <ArrowRight size={15} />
@@ -292,7 +292,7 @@ export default function Home() {
                     <Icon size={29} />
                   </span>
                   <span>
-                    <strong className="block text-[17px] font-semibold">{feature.title}</strong>
+                    <strong className="block text-[17px] font-medium tracking-[-0.012em]">{feature.title}</strong>
                     <span className="mt-2 block text-[15px] leading-6 text-white/56 xl:text-[16px]">{feature.copy}</span>
                   </span>
                 </div>
