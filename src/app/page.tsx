@@ -68,31 +68,33 @@ export default function Home() {
     <main className="landing-reference-font relative min-h-screen overflow-hidden bg-[#050713] text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(139,92,246,0.18),transparent_17%),radial-gradient(circle_at_82%_39%,rgba(167,139,250,0.10),transparent_24%),linear-gradient(180deg,#02040c_0%,#080617_48%,#04040d_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_66%_20%,rgba(255,255,255,0.26)_0_1px,transparent_2px),radial-gradient(circle_at_75%_9%,rgba(167,139,250,0.28)_0_1px,transparent_2px),radial-gradient(circle_at_47%_31%,rgba(255,255,255,0.34)_0_1px,transparent_2px)]" />
-      <div className="absolute left-[20%] top-[8%] h-[420px] w-[620px] rounded-full border border-violet-500/10 [transform:rotate(28deg)]" />
-      <div className="absolute bottom-0 left-0 right-0 h-[32%] bg-[linear-gradient(155deg,transparent_0_18%,rgba(81,63,170,0.24)_19%,transparent_20%_32%,rgba(167,139,250,0.18)_33%,transparent_34%),linear-gradient(180deg,transparent,#03040c_76%)] [clip-path:polygon(0_77%,8%_65%,16%_76%,27%_55%,39%_71%,49%_48%,60%_73%,71%_53%,83%_68%,100%_35%,100%_100%,0_100%)]" />
+      <div className="absolute left-[14%] top-[8%] h-[280px] w-[420px] rounded-full border border-violet-500/10 [transform:rotate(28deg)] sm:h-[360px] sm:w-[540px] lg:left-[20%] lg:h-[420px] lg:w-[620px]" />
+      <div className="absolute bottom-0 left-0 right-0 h-[26%] bg-[linear-gradient(155deg,transparent_0_18%,rgba(81,63,170,0.24)_19%,transparent_20%_32%,rgba(167,139,250,0.18)_33%,transparent_34%),linear-gradient(180deg,transparent,#03040c_76%)] [clip-path:polygon(0_77%,8%_65%,16%_76%,27%_55%,39%_71%,49%_48%,60%_73%,71%_53%,83%_68%,100%_35%,100%_100%,0_100%)] sm:h-[32%]" />
       <div className="absolute bottom-24 left-0 right-0 h-28 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.22),transparent_68%)] blur-2xl" />
 
       <motion.div
         aria-hidden
         animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[45%] top-[16.5%] h-40 w-40 rounded-full bg-[radial-gradient(circle_at_32%_28%,#c4b5fd_0%,#7c3aed_34%,#2e1065_58%,#080617_78%)] shadow-[0_0_60px_rgba(139,92,246,0.34)]"
+        className="absolute left-[58%] top-[17%] h-24 w-24 rounded-full bg-[radial-gradient(circle_at_32%_28%,#c4b5fd_0%,#7c3aed_34%,#2e1065_58%,#080617_78%)] shadow-[0_0_60px_rgba(139,92,246,0.34)] sm:h-32 sm:w-32 lg:left-[45%] lg:top-[16.5%] lg:h-40 lg:w-40"
       />
       <motion.div
         aria-hidden
         animate={{ y: [0, 18, 0], x: [0, -8, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[43.5%] top-[39%] h-10 w-10 rounded-full border border-violet-300/25 bg-violet-500/10 shadow-[0_0_26px_rgba(139,92,246,0.24)]"
+        className="absolute left-[72%] top-[45%] h-8 w-8 rounded-full border border-violet-300/25 bg-violet-500/10 shadow-[0_0_26px_rgba(139,92,246,0.24)] sm:h-10 sm:w-10 lg:left-[43.5%] lg:top-[39%]"
       />
 
-      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1536px] flex-col px-[36px] py-[28px]">
-        <header className="flex h-[54px] items-center justify-between">
-          <div className="flex items-center gap-7">
+      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1536px] flex-col px-5 py-5 sm:px-8 sm:py-7 lg:px-[36px] lg:py-[28px]">
+        <header className="flex min-h-[54px] items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-4 lg:gap-7">
             <Link href="/" className="flex items-center gap-4">
-              <LogoMark />
-              <span className="text-[23px] font-medium tracking-[-0.018em]">Neurovault_OS</span>
+              <span className="shrink-0">
+                <LogoMark />
+              </span>
+              <span className="truncate text-[20px] font-medium tracking-[-0.018em] sm:text-[23px]">Neurovault_OS</span>
             </Link>
-            <span className="flex h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-4 text-sm font-medium tracking-[-0.01em] text-violet-200 shadow-[0_0_18px_rgba(139,92,246,0.14)]">
+            <span className="hidden h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-4 text-sm font-medium tracking-[-0.01em] text-violet-200 shadow-[0_0_18px_rgba(139,92,246,0.14)] sm:flex">
               <Sparkles size={15} />
               AI-Powered
             </span>
@@ -117,22 +119,23 @@ export default function Home() {
             </Link>
             <Link
               href="/signup"
-              className="flex h-[54px] items-center gap-3 rounded-2xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-8 text-[16px] font-medium tracking-[-0.01em] shadow-[0_18px_44px_rgba(139,92,246,0.30)] transition hover:-translate-y-0.5"
+              className="flex h-11 shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-4 text-sm font-medium tracking-[-0.01em] shadow-[0_18px_44px_rgba(139,92,246,0.30)] transition hover:-translate-y-0.5 sm:h-[54px] sm:gap-3 sm:px-8 sm:text-[16px]"
             >
-              Get Started
-              <ArrowRight size={20} />
+              <span className="hidden sm:inline">Get Started</span>
+              <span className="sm:hidden">Start</span>
+              <ArrowRight size={18} />
             </Link>
           </div>
         </header>
 
         <div className="relative grid flex-1 grid-cols-1 gap-8 lg:grid-cols-[43%_57%]">
-          <div className="relative z-20 pt-[88px]">
-            <div className="mb-8 inline-flex h-10 items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-5 text-[16px] font-normal tracking-[-0.01em] text-white shadow-[0_0_18px_rgba(139,92,246,0.12)]">
+          <div className="relative z-20 pt-14 sm:pt-20 lg:pt-[88px]">
+            <div className="mb-7 inline-flex h-10 max-w-full items-center gap-2 rounded-full border border-violet-400/42 bg-violet-500/8 px-4 text-sm font-normal tracking-[-0.01em] text-white shadow-[0_0_18px_rgba(139,92,246,0.12)] sm:mb-8 sm:px-5 sm:text-[16px]">
               <Sparkles size={16} className="text-violet-200" />
               Your AI-native Student OS
             </div>
 
-            <h1 className="max-w-[590px] text-[56px] font-bold leading-[1.18] tracking-[-0.032em] text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.30)] xl:text-[62px]">
+            <h1 className="max-w-[590px] text-[42px] font-bold leading-[1.16] tracking-[-0.032em] text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.30)] sm:text-[54px] lg:text-[56px] xl:text-[62px]">
               Study Smarter.
               <br />
               Organize Better.
@@ -142,28 +145,38 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[560px] text-[19px] font-normal leading-[1.65] tracking-[-0.012em] text-white/56">
+            <p className="mt-5 max-w-[560px] text-[16px] font-normal leading-8 tracking-[-0.012em] text-white/56 sm:mt-6 sm:text-[18px] lg:text-[19px]">
               Neurovault_OS combines the power of AI with intelligent organization to help you capture knowledge,
               manage tasks, and stay focused.
             </p>
 
-            <div className="mt-9 flex gap-5">
+            <div className="mt-8 flex flex-col gap-4 sm:mt-9 sm:flex-row sm:gap-5">
               <Link
                 href="/signup"
-                className="flex h-[58px] items-center gap-4 rounded-3xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-9 text-[17px] font-medium tracking-[-0.01em] shadow-[0_18px_46px_rgba(139,92,246,0.30)] transition hover:-translate-y-1"
+                className="flex h-14 w-full items-center justify-center gap-4 rounded-3xl bg-gradient-to-r from-violet-700 via-violet-600 to-violet-500 px-7 text-[16px] font-medium tracking-[-0.01em] shadow-[0_18px_46px_rgba(139,92,246,0.30)] transition hover:-translate-y-1 sm:w-auto sm:px-9 sm:text-[17px]"
               >
                 Enter Your Workspace
                 <ArrowRight size={22} />
               </Link>
               <Link
                 href="/signin"
-                className="flex h-[58px] items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.025] px-8 text-[17px] font-medium tracking-[-0.01em] text-white/86 backdrop-blur-xl transition hover:bg-white/[0.06]"
+                className="flex h-14 w-full items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/[0.025] px-7 text-[16px] font-medium tracking-[-0.01em] text-white/86 backdrop-blur-xl transition hover:bg-white/[0.06] sm:w-auto sm:px-8 sm:text-[17px]"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#050713]">
                   <Play size={13} fill="currentColor" />
                 </span>
                 Watch Demo
               </Link>
+            </div>
+
+            <div className="mt-10 grid gap-3 rounded-[24px] border border-white/10 bg-white/[0.028] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:grid-cols-3 lg:hidden">
+              {statCards.map((card) => (
+                <div key={card.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <p className="text-xs text-white/55">{card.label}</p>
+                  <p className="mt-2 text-2xl font-medium tracking-[-0.025em]">{card.value}</p>
+                  <p className={`mt-1 text-xs ${card.color}`}>{card.delta}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -282,14 +295,14 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <section id="features" className="relative z-30 mb-8 mt-8 rounded-[24px] border border-white/10 bg-white/[0.028] px-8 py-6 shadow-[0_20px_76px_rgba(0,0,0,0.36)] backdrop-blur-2xl">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
+        <section id="features" className="relative z-30 mb-8 mt-10 rounded-[24px] border border-white/10 bg-white/[0.028] px-5 py-5 shadow-[0_20px_76px_rgba(0,0,0,0.36)] backdrop-blur-2xl sm:px-7 sm:py-6 lg:mt-8 lg:px-8">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div key={feature.title} className="flex min-h-[80px] gap-5 border-white/10 md:border-r md:pr-6 last:md:border-r-0">
-                  <span className={`flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${feature.bg} text-white shadow-[0_0_24px_rgba(139,92,246,0.18)] xl:h-[64px] xl:w-[64px]`}>
-                    <Icon size={29} />
+                <div key={feature.title} className="flex min-h-[80px] gap-4 border-white/10 lg:border-r lg:pr-6 last:lg:border-r-0 xl:gap-5">
+                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${feature.bg} text-white shadow-[0_0_24px_rgba(139,92,246,0.18)] xl:h-[64px] xl:w-[64px]`}>
+                    <Icon size={27} />
                   </span>
                   <span>
                     <strong className="block text-[17px] font-medium tracking-[-0.012em]">{feature.title}</strong>
@@ -301,9 +314,9 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="relative z-30 flex items-center justify-center gap-6 pb-8 text-[16px] text-white/42">
+        <div className="relative z-30 flex flex-wrap items-center justify-center gap-4 pb-8 text-center text-sm text-white/42 sm:gap-6 sm:text-[16px]">
           <span>Trusted by students who want to be 1% better every day.</span>
-          <span className="h-7 w-px bg-white/12" />
+          <span className="hidden h-7 w-px bg-white/12 sm:block" />
           <div className="flex -space-x-3">
             {["A", "N", "S", "R"].map((avatar, index) => (
               <span
