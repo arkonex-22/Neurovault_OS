@@ -3,7 +3,11 @@ import { z } from "zod";
 
 import { generateAssistantResponse } from "@/lib/ai";
 import { serializeDocument } from "@/lib/db-types";
-import { notesCollection, tasksCollection } from "@/lib/repositories";
+import {
+  assistantMessagesCollection,
+  notesCollection,
+  tasksCollection,
+} from "@/lib/repositories";
 import { getRequestUserId } from "@/lib/request-user";
 
 const assistantSchema = z.object({
@@ -24,6 +28,20 @@ function formatUpdated(value?: string) {
   return date.toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",
+  });
+}
+
+export async function GET() {
+  const userId = await getRequestUserId();
+  const collection = await assistantMessagesCollection();
+  const messages = await collection
+    .find({ userId })
+    .sort({ createdAt: 1 })
+    .limit(80)
+    .toArray();
+
+  return NextResponse.json({
+    messages: messages.map(serializeDocument),
   });
 }
 
@@ -62,6 +80,27 @@ export async function POST(request: Request) {
       notes: serializedNotes,
       tasks: serializedTasks,
     });
+    const now = new Date();
+    const collection = await assistantMessagesCollection();
+
+    await collection.insertMany([
+      {
+        userId,
+        role: "user",
+        content: payload.prompt,
+        mode: response.mode,
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        userId,
+        role: "assistant",
+        content: response.content ?? "",
+        mode: response.mode,
+        createdAt: new Date(now.getTime() + 1),
+        updatedAt: new Date(now.getTime() + 1),
+      },
+    ]);
 
     return NextResponse.json(response);
   } catch (error) {

@@ -2,7 +2,12 @@ import "server-only";
 
 import type { Collection } from "mongodb";
 
-import type { NoteDocument, TaskDocument, UserDocument } from "@/lib/db-types";
+import type {
+  AssistantMessageDocument,
+  NoteDocument,
+  TaskDocument,
+  UserDocument,
+} from "@/lib/db-types";
 import { getMongoDb } from "@/lib/mongodb";
 
 export async function notesCollection(): Promise<Collection<NoteDocument>> {
@@ -21,4 +26,10 @@ export async function usersCollection(): Promise<Collection<UserDocument>> {
   const db = await getMongoDb();
 
   return db.collection<UserDocument>("users");
+}
+
+export async function assistantMessagesCollection(): Promise<Collection<AssistantMessageDocument>> {
+  const db = await getMongoDb();
+
+  return db.collection<AssistantMessageDocument>("assistantMessages");
 }

@@ -33,6 +33,16 @@ export type UserDocument = {
   updatedAt: Date;
 };
 
+export type AssistantMessageDocument = {
+  _id?: ObjectId;
+  userId: string;
+  role: "assistant" | "user";
+  content: string;
+  mode: "ai" | "ollama" | "local";
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 export function serializeDocument<T extends { _id?: ObjectId; createdAt?: Date; updatedAt?: Date }>(
   document: T,
 ) {

@@ -110,6 +110,19 @@ Workspace routes are protected. Notes and tasks are scoped to the signed-in user
 }
 ```
 
+### `assistantMessages`
+
+```ts
+{
+  userId: string;
+  role: "assistant" | "user";
+  content: string;
+  mode: "ai" | "ollama" | "local";
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
 Recommended indexes:
 
 ```js
@@ -117,6 +130,7 @@ db.users.createIndex({ email: 1 }, { unique: true });
 db.notes.createIndex({ userId: 1, updatedAt: -1 });
 db.notes.createIndex({ userId: 1, category: 1 });
 db.tasks.createIndex({ userId: 1, status: 1, updatedAt: -1 });
+db.assistantMessages.createIndex({ userId: 1, createdAt: 1 });
 ```
 
 ## Scripts

@@ -19,6 +19,14 @@ type Message = {
   id: string;
   role: "assistant" | "user";
   content: string;
+  mode?: "ai" | "ollama" | "local";
+};
+
+type ApiMessage = {
+  _id: string;
+  role: "assistant" | "user";
+  content: string;
+  mode: "ai" | "ollama" | "local";
 };
 
 const suggestions = [
@@ -85,6 +93,7 @@ export default function AssistantPage() {
   const [input, setInput] = useState("");
   const [aiMode, setAiMode] = useState<"ai" | "ollama" | "local">("local");
   const [loading, setLoading] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -98,6 +107,40 @@ export default function AssistantPage() {
     void loadNotes();
     void loadTasks();
   }, [loadNotes, loadTasks]);
+
+  useEffect(() => {
+    async function loadHistory() {
+      setHistoryLoading(true);
+
+      try {
+        const response = await fetch("/api/assistant");
+
+        if (!response.ok) {
+          throw new Error("Could not load assistant history");
+        }
+
+        const body = (await response.json()) as { messages: ApiMessage[] };
+
+        if (body.messages.length > 0) {
+          setMessages(
+            body.messages.map((message) => ({
+              id: message._id,
+              role: message.role,
+              content: message.content,
+              mode: message.mode,
+            })),
+          );
+          setAiMode(body.messages[body.messages.length - 1]?.mode ?? "local");
+        }
+      } catch {
+        setError("Assistant history is unavailable. New messages will still work locally.");
+      } finally {
+        setHistoryLoading(false);
+      }
+    }
+
+    void loadHistory();
+  }, []);
 
   const workspaceStats = useMemo(() => {
     const openTasks = tasks.filter((task) => task.status !== "done");
@@ -124,6 +167,7 @@ export default function AssistantPage() {
         id: `user-${Date.now()}`,
         role: "user",
         content: prompt,
+        mode: aiMode,
       },
     ]);
     setInput("");
@@ -159,6 +203,7 @@ export default function AssistantPage() {
           id: `assistant-${Date.now()}`,
           role: "assistant",
           content: answer,
+          mode: body.mode,
         },
       ]);
     } catch (requestError) {
@@ -176,6 +221,7 @@ export default function AssistantPage() {
           id: `assistant-${Date.now()}`,
           role: "assistant",
           content: answer,
+          mode: "local",
         },
       ]);
     } finally {
@@ -250,6 +296,13 @@ export default function AssistantPage() {
           </div>
 
           <div className="mt-7 flex-1 space-y-4 overflow-y-auto pr-1">
+            {historyLoading && (
+              <div className="flex max-w-[88%] items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.03] p-5 text-sm text-white/50">
+                <Loader2 size={16} className="animate-spin text-violet-300" />
+                Loading saved conversation...
+              </div>
+            )}
+
             {messages.map((message) => (
               <div
                 key={message.id}
