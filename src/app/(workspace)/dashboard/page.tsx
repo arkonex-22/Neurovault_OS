@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock3,
   FolderKanban,
+  Gauge,
   NotebookPen,
   Sparkles,
   Target,
@@ -50,7 +51,10 @@ export default function DashboardPage() {
   const recentNotes = notes.slice(0, 3);
   const collections = Array.from(new Set(notes.map((note) => note.category)));
   const openTasks = tasks.filter((task) => task.status !== "done");
+  const doneTasks = tasks.filter((task) => task.status === "done");
+  const highPriorityTasks = tasks.filter((task) => task.priority === "high" && task.status !== "done");
   const focusItems = openTasks.slice(0, 3);
+  const completionRate = tasks.length > 0 ? Math.round((doneTasks.length / tasks.length) * 100) : 0;
 
   useEffect(() => {
     void loadNotes();
@@ -68,7 +72,7 @@ export default function DashboardPage() {
             </div>
 
             <h1 className="mt-7 max-w-3xl text-4xl font-bold tracking-tight text-white md:text-6xl">
-              Welcome back to Neurovault_OS
+              Your study system is online.
             </h1>
 
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/50 md:text-base">
@@ -92,6 +96,21 @@ export default function DashboardPage() {
                 <Sparkles size={16} />
               </Link>
             </div>
+
+            <div className="mt-9 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                <p className="text-xs text-white/40">Completion</p>
+                <p className="mt-2 text-2xl font-semibold text-white">{completionRate}%</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                <p className="text-xs text-white/40">Priority</p>
+                <p className="mt-2 text-2xl font-semibold text-white">{highPriorityTasks.length}</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                <p className="text-xs text-white/40">Collections</p>
+                <p className="mt-2 text-2xl font-semibold text-white">{collections.length}</p>
+              </div>
+            </div>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-black/25 p-6 backdrop-blur-2xl sm:p-7">
@@ -109,7 +128,7 @@ export default function DashboardPage() {
                 focusItems.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5"
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-cyan-400/20 hover:bg-white/[0.05] sm:p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -133,7 +152,7 @@ export default function DashboardPage() {
         </section>
       </FadeIn>
 
-      <section className="grid gap-6 md:grid-cols-3">
+      <section className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         <FadeIn delay={0.05}>
           <DashboardCard
             title="Knowledge Nodes"
@@ -158,6 +177,15 @@ export default function DashboardPage() {
             value={String(collections.length)}
             description="Study areas organized"
             icon={<Clock3 size={18} className="text-amber-300" />}
+          />
+        </FadeIn>
+
+        <FadeIn delay={0.2}>
+          <DashboardCard
+            title="Momentum"
+            value={`${completionRate}%`}
+            description="Task completion rate"
+            icon={<Gauge size={18} className="text-violet-300" />}
           />
         </FadeIn>
       </section>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Suspense, useState } from "react";
-import { Brain, Loader2 } from "lucide-react";
+import { Brain, CheckCircle2, Loader2 } from "lucide-react";
 
 function SignInContent() {
   const router = useRouter();
@@ -38,14 +38,22 @@ function SignInContent() {
   };
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8">
+    <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8">
       <div className="flex items-center gap-3">
-        <div className="rounded-2xl bg-cyan-400/10 p-3 text-cyan-300">
+        <div className="rounded-2xl bg-violet-400/10 p-3 text-violet-200">
           <Brain size={22} />
         </div>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Sign in</h1>
-          <p className="mt-1 text-sm text-white/45">Enter your NeuroVault workspace.</p>
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-violet-200/70">NeuroVault_OS</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight">Welcome back</h1>
+          <p className="mt-1 text-sm text-white/45">Enter your private study workspace.</p>
+        </div>
+      </div>
+
+      <div className="mt-7 grid gap-3 rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/55">
+        <div className="flex items-center gap-2">
+          <CheckCircle2 size={15} className="text-emerald-300" />
+          Notes, tasks, and AI history stay scoped to your account.
         </div>
       </div>
 
@@ -56,7 +64,8 @@ function SignInContent() {
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none"
+            placeholder="you@example.com"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-black/30"
             required
           />
         </label>
@@ -67,7 +76,8 @@ function SignInContent() {
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none"
+            placeholder="Your password"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none transition focus:border-violet-300/40 focus:bg-black/30"
             required
           />
         </label>
@@ -85,7 +95,7 @@ function SignInContent() {
 
       <p className="mt-6 text-center text-sm text-white/45">
         New here?{" "}
-        <Link href="/signup" className="text-cyan-200 hover:text-white">
+        <Link href="/signup" className="text-violet-200 hover:text-white">
           Create an account
         </Link>
       </p>
