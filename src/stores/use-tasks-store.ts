@@ -22,6 +22,7 @@ type TasksState = {
   updateTask: (id: string, input: Partial<TaskInput>) => Promise<void>;
   toggleTask: (id: string) => void;
   deleteTask: (id: string) => Promise<void>;
+  clearCompletedTasks: () => Promise<void>;
 };
 
 function slugify(value: string) {
@@ -220,6 +221,38 @@ export const useTasksStore = create<TasksState>()(
           }
 
           set({
+            syncMode: "local",
+            syncError: error instanceof Error ? error.message : "Database unavailable",
+          });
+        }
+      },
+      clearCompletedTasks: async () => {
+        const completedTasks = get().tasks.filter((task) => task.status === "done");
+
+        if (completedTasks.length === 0) {
+          return;
+        }
+
+        const originalTasks = get().tasks;
+
+        set((state) => ({
+          tasks: state.tasks.filter((task) => task.status !== "done"),
+        }));
+
+        try {
+          await Promise.all(
+            completedTasks
+              .filter((task) => /^[0-9a-fA-F]{24}$/.test(task.id))
+              .map((task) => deleteTask(task.id)),
+          );
+
+          set({
+            syncMode: "database",
+            syncError: null,
+          });
+        } catch (error) {
+          set({
+            tasks: originalTasks,
             syncMode: "local",
             syncError: error instanceof Error ? error.message : "Database unavailable",
           });
