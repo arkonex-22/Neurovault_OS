@@ -10,6 +10,7 @@ const taskSchema = z.object({
   context: z.string().trim().min(1).default("General"),
   due: z.string().trim().min(1).default("Later"),
   status: z.enum(["todo", "done"]).default("todo"),
+  priority: z.enum(["low", "medium", "high"]).default("medium"),
 });
 
 export async function GET() {
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
     context: payload.context,
     due: payload.due,
     status: payload.status,
+    priority: payload.priority,
     createdAt: now,
     updatedAt: now,
   };

@@ -106,6 +106,7 @@ Workspace routes are protected. Notes and tasks are scoped to the signed-in user
   context: string;
   due: string;
   status: "todo" | "done";
+  priority: "low" | "medium" | "high";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -131,6 +132,7 @@ db.users.createIndex({ email: 1 }, { unique: true });
 db.notes.createIndex({ userId: 1, updatedAt: -1 });
 db.notes.createIndex({ userId: 1, category: 1 });
 db.tasks.createIndex({ userId: 1, status: 1, updatedAt: -1 });
+db.tasks.createIndex({ userId: 1, priority: 1, status: 1 });
 db.assistantMessages.createIndex({ userId: 1, createdAt: 1 });
 ```
 

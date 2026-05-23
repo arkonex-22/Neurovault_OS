@@ -118,6 +118,7 @@ export async function POST(request: Request) {
     context: task.context,
     due: task.due,
     status: task.status,
+    priority: task.priority ?? "medium",
   }));
   const contextNotes =
     rankByPrompt(

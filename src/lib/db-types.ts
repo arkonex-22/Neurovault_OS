@@ -20,6 +20,7 @@ export type TaskDocument = {
   context: string;
   due: string;
   status: "todo" | "done";
+  priority: "low" | "medium" | "high";
   createdAt: Date;
   updatedAt: Date;
 };

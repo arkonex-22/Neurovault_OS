@@ -1,4 +1,5 @@
 export type TaskStatus = "todo" | "done";
+export type TaskPriority = "low" | "medium" | "high";
 
 export type Task = {
   id: string;
@@ -6,6 +7,7 @@ export type Task = {
   context: string;
   due: string;
   status: TaskStatus;
+  priority: TaskPriority;
 };
 
 export const tasks: Task[] = [
@@ -15,6 +17,7 @@ export const tasks: Task[] = [
     context: "Deep Learning",
     due: "Today",
     status: "todo",
+    priority: "high",
   },
   {
     id: "summarize-os-scheduling",
@@ -22,6 +25,7 @@ export const tasks: Task[] = [
     context: "Systems",
     due: "Tomorrow",
     status: "todo",
+    priority: "medium",
   },
   {
     id: "clean-dbms-query-notes",
@@ -29,5 +33,6 @@ export const tasks: Task[] = [
     context: "Computer Science",
     due: "This week",
     status: "done",
+    priority: "low",
   },
 ];

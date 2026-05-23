@@ -11,6 +11,7 @@ const updateTaskSchema = z.object({
   context: z.string().trim().min(1).optional(),
   due: z.string().trim().min(1).optional(),
   status: z.enum(["todo", "done"]).optional(),
+  priority: z.enum(["low", "medium", "high"]).optional(),
 });
 
 function getObjectId(id: string) {

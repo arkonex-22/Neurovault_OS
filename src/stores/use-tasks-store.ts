@@ -19,6 +19,7 @@ type TasksState = {
   tasks: Task[];
   loadTasks: () => Promise<void>;
   addTask: (input: TaskInput) => Promise<void>;
+  updateTask: (id: string, input: Partial<TaskInput>) => Promise<void>;
   toggleTask: (id: string) => void;
   deleteTask: (id: string) => Promise<void>;
 };
@@ -90,6 +91,7 @@ export const useTasksStore = create<TasksState>()(
           context: input.context.trim() || "General",
           due: input.due.trim() || "Later",
           status: "todo",
+          priority: input.priority ?? "medium",
         };
 
         set((state) => ({
@@ -107,6 +109,50 @@ export const useTasksStore = create<TasksState>()(
             syncError: null,
           }));
         } catch (error) {
+          set({
+            syncMode: "local",
+            syncError: error instanceof Error ? error.message : "Database unavailable",
+          });
+        }
+      },
+      updateTask: async (id, input) => {
+        const originalTask = get().tasks.find((task) => task.id === id);
+
+        set((state) => ({
+          tasks: state.tasks.map((task) =>
+            task.id === id
+              ? {
+                  ...task,
+                  ...input,
+                  title: input.title?.trim() || task.title,
+                  context: input.context?.trim() || task.context,
+                  due: input.due?.trim() || task.due,
+                  priority: input.priority ?? task.priority,
+                  status: input.status ?? task.status,
+                }
+              : task,
+          ),
+        }));
+
+        try {
+          const databaseTask = await updateTask(id, input);
+
+          set((state) => ({
+            tasks: state.tasks.map((task) =>
+              task.id === id ? databaseTask : task,
+            ),
+            syncMode: "database",
+            syncError: null,
+          }));
+        } catch (error) {
+          if (originalTask && /^[0-9a-fA-F]{24}$/.test(id)) {
+            set((state) => ({
+              tasks: state.tasks.map((task) =>
+                task.id === id ? originalTask : task,
+              ),
+            }));
+          }
+
           set({
             syncMode: "local",
             syncError: error instanceof Error ? error.message : "Database unavailable",

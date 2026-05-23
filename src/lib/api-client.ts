@@ -1,5 +1,5 @@
 import type { Note } from "@/lib/notes";
-import type { Task, TaskStatus } from "@/lib/tasks";
+import type { Task, TaskPriority, TaskStatus } from "@/lib/tasks";
 
 type ApiNote = Omit<Note, "id" | "updated"> & {
   _id: string;
@@ -25,6 +25,7 @@ export type TaskInput = {
   context: string;
   due: string;
   status?: TaskStatus;
+  priority?: TaskPriority;
 };
 
 function formatUpdated(value?: string) {
@@ -64,6 +65,7 @@ function toTask(task: ApiTask): Task {
     context: task.context,
     due: task.due,
     status: task.status,
+    priority: task.priority ?? "medium",
   };
 }
 
